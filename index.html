@@ -311,6 +311,41 @@
     .stagger > * { opacity: 1; }
     .flutuante { display: none; }
   }
+
+  /* ---------- CONTADOR ---------- */
+  .contador { background: var(--papel); border-radius: var(--raio); box-shadow: var(--sombra); padding: 18px 16px 16px; margin-bottom: 16px; text-align: center; }
+  .contador-titulo { font-size: 13px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--tinta-suave); }
+  .contador-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0 10px; }
+  .contador-grid div { background: var(--magenta-claro); border-radius: 14px; padding: 10px 2px 8px; }
+  .contador-grid div:nth-child(even) { background: var(--verde-claro); }
+  .contador-grid b { display: block; font-size: 26px; font-weight: 800; line-height: 1; color: var(--magenta-esc); font-variant-numeric: tabular-nums; }
+  .contador-grid div:nth-child(even) b { color: var(--verde-esc); }
+  .contador-grid span { font-size: 11px; font-weight: 800; color: var(--tinta-suave); text-transform: uppercase; letter-spacing: .6px; }
+  .contador-rodape { font-family: "Caveat", cursive; font-size: 22px; color: var(--magenta-esc); line-height: 1.2; }
+  .contador-marco { font-size: 12.5px; font-weight: 700; color: var(--tinta-suave); margin-top: 4px; }
+
+  /* ---------- JOGO ---------- */
+  .jogo-prog { height: 8px; border-radius: 99px; background: var(--cinza); overflow: hidden; margin-bottom: 18px; }
+  .jogo-prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--verde), var(--magenta)); border-radius: 99px; transition: width .5s var(--suave); }
+  .jogo-num { font-size: 12px; font-weight: 800; letter-spacing: 1.3px; color: var(--verde-esc); text-transform: uppercase; text-align: center; }
+  .jogo-perg { font-weight: 800; font-size: 21px; line-height: 1.35; text-align: center; margin: 8px 0 20px; }
+  .alts { display: flex; flex-direction: column; gap: 10px; }
+  .alt {
+    width: 100%; text-align: left; padding: 15px 16px; border-radius: 16px; font-weight: 700; font-size: 15.5px; line-height: 1.35;
+    background: var(--creme); border: 2px solid transparent; display: flex; gap: 12px; align-items: center;
+    transition: transform .2s var(--mola), background .2s, border-color .2s;
+  }
+  .alt:active { transform: scale(.98); }
+  @media (hover: hover) { .alt:hover { border-color: var(--magenta-claro); } }
+  .alt .letra { width: 28px; height: 28px; border-radius: 9px; flex-shrink: 0; display: grid; place-items: center; background: var(--papel); color: var(--magenta-esc); font-weight: 800; font-size: 13px; }
+  .alt.escolhida { background: var(--magenta-claro); border-color: var(--magenta); }
+  .alts.travado .alt:not(.escolhida) { opacity: .45; }
+  .reacao { text-align: center; font-family: "Caveat", cursive; font-size: 26px; color: var(--magenta-esc); min-height: 36px; margin-top: 16px; }
+  .resultado-pct { font-size: 64px; font-weight: 800; color: var(--magenta-esc); line-height: 1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .resultado-pct small { font-size: 18px; color: var(--tinta-suave); font-weight: 800; }
+  .barra-final { height: 14px; border-radius: 99px; background: var(--verde-claro); margin: 14px 0 6px; overflow: hidden; }
+  .barra-final i { display: block; height: 100%; width: 0; background: var(--magenta); border-radius: 99px; transition: width 1.6s var(--suave); }
+  .barra-legenda { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--tinta-suave); }
 </style>
 </head>
 <body>
@@ -332,7 +367,7 @@
   <!-- ================= MENU ================= -->
   <section class="tela ativa" id="home">
     <div class="hero stagger">
-      <svg class="pitaya-svg" viewBox="0 0 140 140" aria-hidden="true">
+      <div><svg class="pitaya-svg" viewBox="0 0 140 140" aria-hidden="true">
         <!-- folhinhas -->
         <path d="M70 22 C62 6, 52 4, 46 10 C56 12, 62 18, 66 28 Z" fill="#5BA640"/>
         <path d="M72 22 C80 6, 92 4, 98 10 C86 12, 80 18, 76 28 Z" fill="#4A9233"/>
@@ -354,13 +389,25 @@
         <ellipse cx="46" cy="96" rx="7" ry="4" fill="#FF8DB8" opacity=".85"/>
         <ellipse cx="94" cy="96" rx="7" ry="4" fill="#FF8DB8" opacity=".85"/>
         <path d="M63 96 Q70 103 77 96" stroke="#3B1530" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
+      </svg></div>
       <div class="saudacao" id="saudacao">oi,</div>
       <h1>Pitayzinha</h1>
       <p>um cantinho feito só pra você 💗</p>
     </div>
 
     <div class="stagger">
+      <div class="contador" aria-live="off">
+        <div class="contador-titulo">a gente se aproximou há</div>
+        <div class="contador-grid">
+          <div><b id="cDias">0</b><span>dias</span></div>
+          <div><b id="cHoras">0</b><span>horas</span></div>
+          <div><b id="cMin">0</b><span>min</span></div>
+          <div><b id="cSeg">0</b><span>seg</span></div>
+        </div>
+        <div class="contador-rodape" id="cFrase">e já parece bem mais 💗</div>
+        <div class="contador-marco" id="cMarco"></div>
+      </div>
+
       <button class="opcao" data-go="envelope">
         <span class="ico">💌</span>
         <span class="opcao-txt">
@@ -379,6 +426,17 @@
           <span class="opcao-titulo">Um carinho por dia</span>
           <span class="opcao-desc">30 mensagens, uma por dia, pra quando bater a tristeza</span>
           <span class="selo-status" id="status2"></span>
+        </span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+
+      <button class="opcao" data-go="jogo">
+        <span class="ico">🎮</span>
+        <span class="opcao-txt">
+          <span class="opcao-num">parte 3</span>
+          <span class="opcao-titulo">Pitaya ou golpe?</span>
+          <span class="opcao-desc">o teste definitivo. 7 perguntas, zero chance de mentir</span>
+          <span class="selo-status" id="status3"></span>
         </span>
         <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -510,6 +568,11 @@
     </div>
   </section>
 
+  <!-- ================= PARTE 3: JOGO ================= -->
+  <section class="tela" id="jogo">
+    <div class="papel" id="jogoCard"></div>
+  </section>
+
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -589,7 +652,7 @@
     const home = id === 'home';
     $('#topbar').hidden = home;
     $('#main').classList.toggle('no-home', home);
-    $('#topTitulo').textContent = id === 'potinho' ? 'Um carinho por dia' : 'A cartinha';
+    $('#topTitulo').textContent = id === 'potinho' ? 'Um carinho por dia' : id === 'jogo' ? 'Pitaya ou golpe?' : 'A cartinha';
 
     const idx = FLUXO_CARTA.indexOf(id);
     $('#passos').innerHTML = idx >= 0
@@ -608,7 +671,8 @@
     if (id === 'envelope') $('#env').classList.remove('aberto');
     if (id === 'home') atualizarHome();
     if (id === 'potinho') montarPotinho();
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    if (id === 'jogo') iniciarJogo();
+    window.scrollTo(0, 0);
   }
   document.addEventListener('click', e => {
     const alvo = e.target.closest('[data-go]');
@@ -626,6 +690,11 @@
     const s1 = $('#status1');
     if (store.get('pitaya-perdoou', false)) { s1.className = 'selo-status ok'; s1.textContent = '✓ desculpas aceitas 💗'; }
     else { s1.className = 'selo-status'; s1.innerHTML = '<span class="ponto"></span>começa por aqui'; }
+
+    const s3 = $('#status3');
+    const melhor = store.get('pitaya-jogo', null);
+    if (melhor === null) { s3.className = 'selo-status'; s3.innerHTML = '<span class="ponto"></span>será que você passa?'; }
+    else { s3.className = 'selo-status ok'; s3.textContent = `resultado: ${melhor}% golpe 🕵️`; }
 
     const s2 = $('#status2');
     const n = diaAtual();
@@ -652,6 +721,11 @@
     let i = 0;
     function fugir(e) {
       if (e) e.preventDefault();
+      // vai pro <body> pra "fixed" valer na tela toda (pais com animação prendem o botão)
+      if (btn.parentNode !== document.body) {
+        btn._casa = btn.parentNode; btn._depois = btn.nextSibling;
+        document.body.appendChild(btn);
+      }
       btn.classList.add('fugindo');
       btn.textContent = frases[i % frases.length];
       i++;
@@ -663,11 +737,12 @@
     }
     btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') fugir(e); });
     btn.addEventListener('pointerdown', fugir);
-    btn.addEventListener('click', e => { e.preventDefault(); fugir(); });
+    btn.addEventListener('click', e => { e.preventDefault(); if (e.detail === 0) fugir(); }); // teclado
   }
   function resetFuga(btn) {
     btn.classList.remove('fugindo');
     btn.style.left = btn.style.top = '';
+    if (btn._casa) { btn._casa.insertBefore(btn, btn._depois); btn._casa = null; }
     btn.style.display = '';
     btn.textContent = btn.dataset.original;
   }
@@ -809,6 +884,160 @@
 
   /* ================= INÍCIO ================= */
   go(location.hash === '#potinho' ? 'potinho' : 'home');
+
+  /* ================= CONTADOR ================= */
+  // Quando vocês começaram a conversar (ano, mês - 1, dia, hora, minuto):
+  const APROXIMOU = new Date(2026, 11, 6, 23, 0); // 06/12 às 23h
+  const MARCOS = [
+    [7, '1 semana'], [15, '15 dias'], [30, '1 mês'], [60, '2 meses'], [100, '100 dias'],
+    [182, '6 meses'], [365, '1 ano']
+  ];
+  const FRASES = [
+    [1, 'nem 24 horas e eu já fiz um site pra você 🙈'],
+    [7, 'pouquinho tempo, mas já parece bem mais 💗'],
+    [30, 'e eu já tô acostumado com você 💗'],
+    [100, 'e cada dia ficou melhor 💗'],
+    [Infinity, 'e eu escolheria tudo de novo 💗']
+  ];
+  function tickContador() {
+    let diff = Math.max(0, Date.now() - APROXIMOU.getTime());
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000); diff -= h * 3600000;
+    const m = Math.floor(diff / 60000); diff -= m * 60000;
+    const sg = Math.floor(diff / 1000);
+    $('#cDias').textContent = d;
+    $('#cHoras').textContent = String(h).padStart(2, '0');
+    $('#cMin').textContent = String(m).padStart(2, '0');
+    $('#cSeg').textContent = String(sg).padStart(2, '0');
+    $('#cFrase').textContent = FRASES.find(f => d < f[0])[1];
+    const prox = MARCOS.find(mc => mc[0] > d);
+    if (prox) {
+      const data = new Date(APROXIMOU); data.setDate(data.getDate() + prox[0]);
+      $('#cMarco').textContent = `próximo marco: ${prox[1]}, dia ${data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} 🎉`;
+    } else $('#cMarco').textContent = '';
+  }
+  tickContador();
+  setInterval(tickContador, 1000);
+
+  /* ================= JOGO: PITAYA OU GOLPE? ================= */
+  // g = quanto cada resposta soma no golpômetro
+  const PERGUNTAS = [
+    { p: 'Alguém te chama de golpe. Você:', a: [
+      ['Fica brava (só pra fazer graça)', 1, 'clássico. eu vi isso ao vivo 😂'],
+      ['Ri e finge que não ouviu', 2, 'hmm, silêncio suspeito 🤨'],
+      ['Confirma: "sou mesmo"', 5, 'pelo menos é honesta 😳'],
+      ['Manda um áudio de 3 minutos se defendendo', 0, 'quero ouvir esse áudio 🎧']
+    ]},
+    { p: 'Pitaya é:', a: [
+      ['Uma fruta', 2, 'resposta técnica demais 🤓'],
+      ['Um estilo de vida', 0, 'exatamente isso ✨'],
+      ['Seu apelido oficial agora', 0, 'registrado em cartório 📜'],
+      ['Tudo isso junto', 0, 'resposta de Pitaya original 💗']
+    ]},
+    { p: 'Se eu te mandar bom dia amanhã, você:', a: [
+      ['Responde com outro bom dia', 0, 'fofa demais 🌞'],
+      ['Responde só com um emoji', 2, 'econômica, hein 👀'],
+      ['Visualiza e responde 3h depois', 5, 'GOLPE DETECTADO 🚨'],
+      ['Já mandou antes de mim', 0, 'aí você me ganhou 🥹']
+    ]},
+    { p: 'Desde ontem, o que mudou?', a: [
+      ['Nada, sou a mesma', 3, 'mentira 🤥'],
+      ['Tô sorrindo mais pro celular', 0, 'eu também, confesso 🙈'],
+      ['Tô desconfiada', 2, 'justo, eu te chamei de golpe 😂'],
+      ['Segredo 🤫', 1, 'vou descobrir...']
+    ]},
+    { p: 'Seu superpoder é:', a: [
+      ['Deixar alguém pensando em você o dia todo', 2, 'tá funcionando, infelizmente 😮‍💨'],
+      ['Fingir que não liga', 4, 'mas liga, né? 😏'],
+      ['Responder "kkkk" e mais nada', 3, 'perigosa 😂'],
+      ['Ser fofa sem nem tentar', 0, 'esse eu confirmo 💗']
+    ]},
+    { p: 'Qual a chance de você estar sorrindo agora?', a: [
+      ['0%', 5, 'duvido 🤨'],
+      ['50%', 2, 'a outra metade tá escondendo'],
+      ['100%', 0, 'missão cumprida 🥹'],
+      ['Não vou admitir', 1, 'ou seja, 100% 😌']
+    ]},
+    { p: 'Última: no fundo, você é...', a: [
+      ['Pitaya', 0, 'eu sabia 🐉'],
+      ['Golpe', 6, 'pelo menos é sincera 😂'],
+      ['Pitaya com 1% de golpe', 1, 'o 1% é charme ✨'],
+      ['Os dois, com orgulho', 4, 'respeito 🫡']
+    ]}
+  ];
+  let jIdx = 0, jPontos = 0, jTravado = false;
+  const jCard = () => $('#jogoCard');
+
+  function iniciarJogo() {
+    jIdx = 0; jPontos = 0;
+    jCard().innerHTML = `
+      <div class="centro">
+        <div class="emoji-topo">🕵️‍♀️🐉</div>
+        <h1 class="mao">Pitaya ou golpe?</h1>
+        <p style="margin-top:12px">Depois de muita investigação, chegou a hora do teste definitivo.</p>
+        <p>São 7 perguntas. O golpômetro™ vai analisar cada resposta. <b>Sem mentir</b>, hein.</p>
+      </div>
+      <div class="acoes"><button class="btn btn-pri" id="jComecar">começar o teste 🔍</button></div>`;
+    $('#jComecar').onclick = mostrarPergunta;
+  }
+
+  function mostrarPergunta() {
+    const q = PERGUNTAS[jIdx];
+    jTravado = false;
+    jCard().innerHTML = `
+      <div class="jogo-prog"><i style="width:${jIdx / PERGUNTAS.length * 100}%"></i></div>
+      <div class="jogo-num">pergunta ${jIdx + 1} de ${PERGUNTAS.length}</div>
+      <div class="jogo-perg">${q.p}</div>
+      <div class="alts" id="alts">
+        ${q.a.map((o, i) => `<button class="alt" data-i="${i}"><span class="letra">${'ABCD'[i]}</span><span>${o[0]}</span></button>`).join('')}
+      </div>
+      <div class="reacao" id="reacao"></div>`;
+    requestAnimationFrame(() => { const b = $('.jogo-prog i'); if (b) b.style.width = ((jIdx + 1) / PERGUNTAS.length * 100) + '%'; });
+    document.querySelectorAll('.alt').forEach(b => b.onclick = () => responder(+b.dataset.i, b));
+    jCard().animate([{ opacity: 0, transform: 'translateX(16px)' }, { opacity: 1, transform: 'none' }], { duration: reduz ? 1 : 380, easing: 'ease-out' });
+  }
+
+  function responder(i, btn) {
+    if (jTravado) return;
+    jTravado = true;
+    const [, g, reacao] = PERGUNTAS[jIdx].a[i];
+    jPontos += g;
+    btn.classList.add('escolhida');
+    $('#alts').classList.add('travado');
+    $('#reacao').textContent = reacao;
+    setTimeout(() => {
+      jIdx++;
+      if (jIdx < PERGUNTAS.length) mostrarPergunta(); else mostrarResultado();
+    }, reduz ? 500 : 1500);
+  }
+
+  function mostrarResultado() {
+    const pct = Math.min(3 + jPontos, 49); // nunca passa da metade: ela é pitaya, né
+    store.set('pitaya-jogo', pct);
+    let titulo, texto, emoji;
+    if (pct <= 8) { emoji = '🐉👑'; titulo = 'Pitaya original certificada'; texto = 'O golpômetro não achou nada. Só fofura, sinceridade e um pouquinho de charme.'; }
+    else if (pct <= 18) { emoji = '🐉✨'; titulo = 'Pitaya com toque de golpe'; texto = 'Aquele golpezinho charmoso que deixa tudo mais interessante. Aprovado.'; }
+    else { emoji = '🐉😏'; titulo = 'Golpe fofo. Perigosa.'; texto = 'Tecnicamente é golpe, mas é o tipo de golpe que eu caio de novo. E de novo.'; }
+    jCard().innerHTML = `
+      <div class="centro">
+        <div class="emoji-topo">${emoji}</div>
+        <div class="jogo-num">resultado do golpômetro™</div>
+        <div class="resultado-pct"><span id="pctNum">0</span><small>% golpe</small></div>
+        <div class="barra-final"><i id="barraFinal"></i></div>
+        <div class="barra-legenda"><span>🐉 pitaya</span><span>golpe 🚨</span></div>
+        <h1 class="mao" style="margin-top:18px">${titulo}</h1>
+        <p style="margin-top:10px">${texto}</p>
+        <p class="suave" style="font-size:14px">(o resto, ${100 - pct}%, é Pitayzinha pura 💗)</p>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-pri" id="jDeNovo">jogar de novo 🔁</button>
+        <button class="btn btn-link" data-go="home">voltar pro menu</button>
+      </div>`;
+    $('#jDeNovo').onclick = iniciarJogo;
+    requestAnimationFrame(() => setTimeout(() => { $('#barraFinal').style.width = pct * 2 + '%'; }, 60));
+    let n = 0;
+    const t = setInterval(() => { n++; $('#pctNum').textContent = n; if (n >= pct) { clearInterval(t); if (pct <= 8) explodir($('#pctNum'), 20); } }, reduz ? 1 : 1400 / pct);
+  }
 </script>
 </body>
 </html>
