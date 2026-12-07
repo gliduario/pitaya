@@ -346,6 +346,32 @@
   .barra-final { height: 14px; border-radius: 99px; background: var(--verde-claro); margin: 14px 0 6px; overflow: hidden; }
   .barra-final i { display: block; height: 100%; width: 0; background: var(--magenta); border-radius: 99px; transition: width 1.6s var(--suave); }
   .barra-legenda { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; color: var(--tinta-suave); }
+
+  /* ---------- LINHA DO TEMPO ---------- */
+  .lt-topo { text-align: center; margin-bottom: 26px; }
+  .lt-topo p { color: var(--tinta-suave); margin-top: 6px; font-size: 15px; line-height: 1.5; }
+  .linha { position: relative; padding-left: 34px; }
+  .linha::before {
+    content: ""; position: absolute; left: 12px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px;
+    background: linear-gradient(var(--magenta), var(--verde) 85%, transparent);
+  }
+  .momento { position: relative; margin-bottom: 18px; opacity: 0; transform: translateY(18px); transition: opacity .6s var(--suave), transform .6s var(--suave); }
+  .momento.visivel { opacity: 1; transform: none; }
+  .momento-ponto {
+    position: absolute; left: -34px; top: 14px; width: 27px; height: 27px; border-radius: 50%;
+    background: var(--papel); border: 3px solid var(--magenta); display: grid; place-items: center; font-size: 13px;
+    box-shadow: 0 0 0 5px var(--creme);
+  }
+  .momento:nth-child(even) .momento-ponto { border-color: var(--verde); }
+  .momento-card { background: var(--papel); border-radius: 20px; padding: 16px 18px; box-shadow: var(--sombra); }
+  .momento-data { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; color: var(--magenta); text-transform: uppercase; }
+  .momento:nth-child(even) .momento-data { color: var(--verde-esc); }
+  .momento-titulo { font-weight: 800; font-size: 17px; line-height: 1.3; margin: 4px 0 6px; }
+  .momento-texto { font-size: 15px; line-height: 1.55; color: var(--tinta-suave); }
+  .momento.futuro .momento-card { background: transparent; box-shadow: none; border: 2.5px dashed #E3C9D4; }
+  .momento.futuro .momento-ponto { border-style: dashed; border-color: #D9BAC7; animation: pulsar 1.6s ease-in-out infinite; }
+  .momento.futuro .momento-titulo { font-family: "Caveat", cursive; font-size: 28px; font-weight: 700; color: var(--magenta-esc); }
+  .lt-fim { text-align: center; font-family: "Caveat", cursive; font-size: 24px; color: var(--magenta-esc); margin-top: 8px; }
 </style>
 </head>
 <body>
@@ -437,6 +463,17 @@
           <span class="opcao-titulo">Pitaya ou golpe?</span>
           <span class="opcao-desc">o teste definitivo. 7 perguntas, zero chance de mentir</span>
           <span class="selo-status" id="status3"></span>
+        </span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+
+      <button class="opcao verde" data-go="linha">
+        <span class="ico">📖</span>
+        <span class="opcao-txt">
+          <span class="opcao-num">parte 4</span>
+          <span class="opcao-titulo">Nossa linha do tempo</span>
+          <span class="opcao-desc">a nossa história até agora (que ainda é bem curtinha kkkk)</span>
+          <span class="selo-status ok" id="status4"></span>
         </span>
         <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -573,6 +610,17 @@
     <div class="papel" id="jogoCard"></div>
   </section>
 
+  <!-- ================= PARTE 4: LINHA DO TEMPO ================= -->
+  <section class="tela" id="linha">
+    <div class="lt-topo stagger">
+      <div class="emoji-topo">📖</div>
+      <h1 class="mao" style="font-size:44px">Nossa linha do tempo</h1>
+      <p>Tudo que já aconteceu desde que a gente começou a conversar. Ainda é curtinha, mas tá só começando.</p>
+    </div>
+    <div class="linha" id="linhaLista"></div>
+    <p class="lt-fim">continua... 💗</p>
+  </section>
+
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -652,7 +700,7 @@
     const home = id === 'home';
     $('#topbar').hidden = home;
     $('#main').classList.toggle('no-home', home);
-    $('#topTitulo').textContent = id === 'potinho' ? 'Um carinho por dia' : id === 'jogo' ? 'Pitaya ou golpe?' : 'A cartinha';
+    $('#topTitulo').textContent = { potinho: 'Um carinho por dia', jogo: 'Pitaya ou golpe?', linha: 'Nossa linha do tempo' }[id] || 'A cartinha';
 
     const idx = FLUXO_CARTA.indexOf(id);
     $('#passos').innerHTML = idx >= 0
@@ -672,6 +720,7 @@
     if (id === 'home') atualizarHome();
     if (id === 'potinho') montarPotinho();
     if (id === 'jogo') iniciarJogo();
+    if (id === 'linha') montarLinha();
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', e => {
@@ -691,6 +740,7 @@
     if (store.get('pitaya-perdoou', false)) { s1.className = 'selo-status ok'; s1.textContent = '✓ desculpas aceitas 💗'; }
     else { s1.className = 'selo-status'; s1.innerHTML = '<span class="ponto"></span>começa por aqui'; }
 
+    $('#status4').textContent = `${MOMENTOS.length} momentos até agora`;
     const s3 = $('#status3');
     const melhor = store.get('pitaya-jogo', null);
     if (melhor === null) { s3.className = 'selo-status'; s3.innerHTML = '<span class="ponto"></span>será que você passa?'; }
@@ -882,8 +932,6 @@
     }
   }
 
-  /* ================= INÍCIO ================= */
-  go(location.hash === '#potinho' ? 'potinho' : 'home');
 
   /* ================= CONTADOR ================= */
   // Quando vocês começaram a conversar (ano, mês - 1, dia, hora, minuto):
@@ -1038,6 +1086,42 @@
     let n = 0;
     const t = setInterval(() => { n++; $('#pctNum').textContent = n; if (n >= pct) { clearInterval(t); if (pct <= 8) explodir($('#pctNum'), 20); } }, reduz ? 1 : 1400 / pct);
   }
+
+  /* ================= LINHA DO TEMPO ================= */
+  // Pra adicionar um momento novo, é só copiar uma linha e colocar no final da lista.
+  var MOMENTOS = [
+    { data: '06/12 · 23h', emoji: '💬', titulo: 'A gente começou a conversar', texto: 'Era pra ser só uma conversinha. Não foi.' },
+    { data: '07/12', emoji: '🌱', titulo: 'Você me contou que andava meio perdida', texto: 'E eu fiquei com vontade de te lembrar quem você é.' },
+    { data: '07/12', emoji: '🚨', titulo: 'Eu te chamei de golpe', texto: 'Você não gostou. (Pra fazer graça, mas não gostou.)' },
+    { data: '07/12', emoji: '💻', titulo: 'Fiz um site inteiro pra pedir desculpas', texto: 'Com menos de 24 horas de conversa. Exagerado? Talvez. Arrependido? Nem um pouco.' },
+    { data: '07/12', emoji: '😳', titulo: 'Descobrimos que temos coisas demais em comum', texto: 'Tipo, muitas mesmo. Tantas que chega a assustar. Coincidência? Destino? Golpe? Ainda estamos investigando.' }
+  ];
+  const PROXIMO = { data: '??/??', emoji: '✍️', titulo: 'o próximo capítulo', texto: 'Ainda não foi escrito... mas eu tô bem curioso pra saber qual vai ser.' };
+
+  let observador;
+  function montarLinha() {
+    const lista = $('#linhaLista');
+    const item = (m, futuro) => `
+      <div class="momento${futuro ? ' futuro' : ''}">
+        <span class="momento-ponto">${m.emoji}</span>
+        <div class="momento-card">
+          <div class="momento-data">${m.data}</div>
+          <div class="momento-titulo">${m.titulo}</div>
+          <div class="momento-texto">${m.texto}</div>
+        </div>
+      </div>`;
+    lista.innerHTML = MOMENTOS.map(m => item(m, false)).join('') + item(PROXIMO, true);
+    const itens = lista.querySelectorAll('.momento');
+    if (observador) observador.disconnect();
+    if (reduz || !('IntersectionObserver' in window)) { itens.forEach(el => el.classList.add('visivel')); return; }
+    observador = new IntersectionObserver(entradas => {
+      entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visivel'); observador.unobserve(e.target); } });
+    }, { threshold: .2 });
+    itens.forEach((el, i) => { el.style.transitionDelay = Math.min(i * 120, 480) + 'ms'; observador.observe(el); });
+  }
+
+  /* ================= INÍCIO ================= */
+  go(location.hash === '#potinho' ? 'potinho' : 'home');
 </script>
 </body>
 </html>
