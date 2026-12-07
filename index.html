@@ -437,6 +437,59 @@
   .pagina-pe button.confirmar { color: #C62828; }
   .vazio { text-align: center; padding: 30px 16px; color: var(--tinta-suave); font-weight: 600; }
   .vazio .mao { font-size: 28px; color: var(--magenta-esc); display: block; margin-bottom: 6px; }
+
+  /* ---------- SALA PICANTE ---------- */
+  .sala { background: #2A0B20; border-radius: var(--raio); box-shadow: 0 18px 44px rgba(60, 5, 35, .35); overflow: hidden; color: #FBE9F1; }
+  .sala-topo { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(135deg, #4A0F33, #2A0B20); border-bottom: 1px solid rgba(255,255,255,.07); }
+  .sala-av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; background: rgba(255,255,255,.08); position: relative; flex-shrink: 0; }
+  .sala-av i { position: absolute; right: 1px; bottom: 1px; width: 12px; height: 12px; border-radius: 50%; background: #6B5563; border: 2px solid #3A0D2A; transition: background .3s; }
+  .sala-av i.on { background: #4ADE80; box-shadow: 0 0 8px #4ADE80; }
+  .sala-nome { flex: 1; min-width: 0; }
+  .sala-nome b { display: block; font-size: 16px; font-weight: 800; }
+  .sala-nome span { font-size: 12.5px; font-weight: 700; color: #D8A9C0; }
+  .sala-limpar { font-size: 12px; font-weight: 700; color: #D8A9C0; padding: 6px 8px; border-radius: 10px; }
+  .sala-limpar.confirmar { color: #fff; background: #B3261E; }
+  .sala-chat { height: min(56dvh, 520px); min-height: 300px; overflow-y: auto; padding: 16px 12px 8px; display: flex; flex-direction: column; gap: 6px; scroll-behavior: smooth; overscroll-behavior: contain; }
+  .sala-dia { align-self: center; font-size: 11.5px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; color: #C792AC; background: rgba(255,255,255,.06); padding: 4px 10px; border-radius: 999px; margin: 8px 0; }
+  .bolha { max-width: 80%; padding: 9px 12px 6px; border-radius: 18px; font-size: 15.5px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; position: relative; animation: bolhaIn .25s var(--mola); }
+  @keyframes bolhaIn { from { opacity: 0; transform: scale(.9) translateY(6px); } to { opacity: 1; transform: none; } }
+  .bolha.minha { align-self: flex-end; background: var(--magenta); color: #fff; border-bottom-right-radius: 6px; }
+  .bolha.dela { align-self: flex-start; background: #45163A; color: #FBE9F1; border-bottom-left-radius: 6px; }
+  .bolha .hora { display: block; text-align: right; font-size: 10.5px; font-weight: 700; opacity: .7; margin-top: 2px; }
+  .bolha.pendente { opacity: .6; }
+  .bolha.erro { background: #7A1E1E; }
+  .bolha.pergunta { max-width: 88%; background: linear-gradient(135deg, #FF4D8D, #B5125A); color: #fff; border-radius: 20px; padding: 12px 14px 8px; box-shadow: 0 8px 20px rgba(214, 36, 110, .3); }
+  .bolha.pergunta.dela { background: linear-gradient(135deg, #7A1F5C, #4A0F33); border: 1.5px solid #FF4D8D; }
+  .bolha.pergunta .lbl { display: block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: .85; margin-bottom: 4px; }
+  .bolha.pergunta { white-space: normal; }
+  .bolha.pergunta .txt { display: block; white-space: pre-wrap; font-family: "Caveat", cursive; font-size: 25px; line-height: 1.2; }
+  .resp-rapida { display: flex; gap: 6px; margin-top: 8px; }
+  .resp-rapida button { font-size: 12.5px; font-weight: 800; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.16); color: #fff; }
+  .fantasma { align-self: flex-start; max-width: 80%; padding: 9px 12px; border-radius: 18px; border-bottom-left-radius: 6px; background: rgba(255,255,255,.06); border: 1.5px dashed rgba(255,140,190,.45); color: #F3C9DC; font-size: 15.5px; line-height: 1.45; white-space: pre-wrap; word-wrap: break-word; }
+  .fantasma .cursor { display: inline-block; width: 2px; height: 1.05em; background: #FF4D8D; vertical-align: -2px; margin-left: 1px; animation: piscaCursor .8s steps(1) infinite; }
+  @keyframes piscaCursor { 50% { opacity: 0; } }
+  .fantasma small { display: block; font-size: 11px; font-weight: 800; color: #FF8CBE; margin-bottom: 2px; letter-spacing: .4px; }
+  .sala-vazio { margin: auto; text-align: center; color: #C792AC; font-weight: 600; font-size: 14.5px; padding: 20px; }
+  .sala-vazio .mao { display: block; font-size: 30px; color: #FF8CBE; margin-bottom: 4px; }
+  .sala-baixo { padding: 10px 12px 12px; border-top: 1px solid rgba(255,255,255,.07); background: #240919; }
+  .niveis { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+  .niveis button { flex-shrink: 0; font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.07); color: #E9BFD3; transition: all .2s; }
+  .niveis button.on { background: #FF4D8D; color: #fff; }
+  .niveis .sortear { background: #FBE9F1; color: #7A1F5C; margin-left: auto; }
+  .sugestao { background: rgba(255,77,141,.12); border: 1.5px solid rgba(255,77,141,.5); border-radius: 16px; padding: 10px 12px; margin-bottom: 8px; display: none; }
+  .sugestao.on { display: block; animation: bolhaIn .25s var(--mola); }
+  .sugestao .txt { font-family: "Caveat", cursive; font-size: 24px; line-height: 1.2; color: #fff; }
+  .sugestao .acoes-s { display: flex; gap: 6px; margin-top: 8px; }
+  .sugestao .acoes-s button { font-size: 13px; font-weight: 800; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.12); color: #fff; }
+  .sugestao .acoes-s .mandar { background: #FF4D8D; }
+  .compor { display: flex; gap: 8px; align-items: flex-end; }
+  .compor textarea { flex: 1; min-width: 0; resize: none; font: inherit; font-size: 16px; line-height: 1.4; max-height: 120px; padding: 11px 14px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: #fff; outline: none; }
+  .compor textarea::placeholder { color: #B98AA2; }
+  .compor textarea:focus { border-color: #FF4D8D; }
+  .compor .enviar { width: 46px; height: 46px; border-radius: 50%; background: #FF4D8D; color: #fff; display: grid; place-items: center; flex-shrink: 0; transition: transform .2s var(--mola); }
+  .compor .enviar:active { transform: scale(.88); }
+  .compor .enviar svg { width: 20px; height: 20px; }
+  .sala-aviso { text-align: center; font-size: 12px; color: var(--tinta-suave); margin-top: 12px; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -550,6 +603,17 @@
           <span class="opcao-titulo">Nosso livro</span>
           <span class="opcao-desc">escrito a quatro mãos: você escreve, eu leio, eu escrevo, você lê</span>
           <span class="selo-status" id="status5"></span>
+        </span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+
+      <button class="opcao" data-go="picante">
+        <span class="ico">🌶️</span>
+        <span class="opcao-txt">
+          <span class="opcao-num">parte 6</span>
+          <span class="opcao-titulo">Sala picante</span>
+          <span class="opcao-desc">perguntas e respostas ao vivo. dá pra ver o outro digitando 😏</span>
+          <span class="selo-status" id="status6"></span>
         </span>
         <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -707,6 +771,11 @@
     <div id="livroCorpo"></div>
   </section>
 
+  <!-- ================= PARTE 6: SALA PICANTE ================= -->
+  <section class="tela" id="picante">
+    <div id="salaCorpo"></div>
+  </section>
+
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -786,7 +855,7 @@
     const home = id === 'home';
     $('#topbar').hidden = home;
     $('#main').classList.toggle('no-home', home);
-    $('#topTitulo').textContent = { potinho: 'Um carinho por dia', jogo: 'Pitaya ou golpe?', linha: 'Nossa linha do tempo', livro: 'Nosso livro' }[id] || 'A cartinha';
+    $('#topTitulo').textContent = { potinho: 'Um carinho por dia', jogo: 'Pitaya ou golpe?', linha: 'Nossa linha do tempo', livro: 'Nosso livro', picante: 'Sala picante 🌶️' }[id] || 'A cartinha';
 
     const idx = FLUXO_CARTA.indexOf(id);
     $('#passos').innerHTML = idx >= 0
@@ -808,6 +877,7 @@
     if (id === 'jogo') iniciarJogo();
     if (id === 'linha') montarLinha();
     if (id === 'livro') abrirLivro();
+    if (id === 'picante') abrirSala(); else sairDaSala();
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', e => {
@@ -829,6 +899,7 @@
 
     $('#status4').textContent = `${MOMENTOS.length} momentos até agora`;
     atualizarStatusLivro();
+    atualizarStatusSala();
     const s3 = $('#status3');
     const melhor = store.get('pitaya-jogo', null);
     if (melhor === null) { s3.className = 'selo-status'; s3.innerHTML = '<span class="ponto"></span>será que você passa?'; }
@@ -1257,12 +1328,17 @@
   const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const visto = () => store.get('pitaya-livro-visto', 0);
 
-  let sb = null, canal = null;
+  let sb = null, canal = null, sbCliente = null;
+  async function getSb() {
+    if (sbCliente) return sbCliente;
+    const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    sbCliente = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false }, realtime: { params: { eventsPerSecond: 30 } } });
+    return sbCliente;
+  }
   async function conectarLivro() {
     if (sb || !CODIGO || !livroConfigurado) return;
     try {
-      const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-      sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+      sb = await getSb();
       // tempo real: quando alguém mexe no livro, avisa o outro por um canal com o código secreto
       canal = sb.channel('livro-' + CODIGO, { config: { broadcast: { self: false } } });
       canal.on('broadcast', { event: 'mudou' }, () => carregarPaginas()).subscribe();
@@ -1322,7 +1398,7 @@
           return;
         }
         toast('livro destrancado 🔓💗');
-        conectarLivro(); renderLivro(); atualizarStatusLivro();
+        conectarLivro(); conectarSala(); renderLivro(); atualizarStatusLivro();
       };
       $('#btnSenha').onclick = tentar;
       $('#senhaLivro').onkeydown = e => { if (e.key === 'Enter') tentar(); };
@@ -1332,7 +1408,7 @@
     if (!eu()) {
       c.innerHTML = `<div class="papel centro"><h1 class="mao">Quem tá escrevendo?</h1><p style="margin-top:8px">Escolhe uma vez e o livro lembra de você nesse aparelho.</p>
         <div class="quem"><button class="q-pitaya" data-eu="pitaya"><span>🐉</span>sou a Pitaya</button><button class="q-gab" data-eu="gab"><span>🌿</span>sou o Gab</button></div></div>`;
-      c.querySelectorAll('[data-eu]').forEach(b => b.onclick = () => { store.set('pitaya-eu', b.dataset.eu); renderLivro(); });
+      c.querySelectorAll('[data-eu]').forEach(b => b.onclick = () => { store.set('pitaya-eu', b.dataset.eu); reconectarSala(); renderLivro(); });
       return;
     }
     if (temaIdx === null) temaIdx = Math.abs(diaAtual()) % TEMAS.length;
@@ -1352,7 +1428,7 @@
       <div class="feed-titulo"><b>Páginas</b><span id="feedInfo"></span></div>
       <div id="feed"><div class="vazio">abrindo o livro... 📖</div></div>`;
 
-    $('#trocarEu').onclick = () => { store.set('pitaya-eu', null); renderLivro(); };
+    $('#trocarEu').onclick = () => { store.set('pitaya-eu', null); reconectarSala(); renderLivro(); };
     $('#outroTema').onclick = () => { temaIdx = (temaIdx + 1) % TEMAS.length; $('#temaTxt').textContent = TEMAS[temaIdx]; };
     $('#usarTema').onclick = () => { $('#escTitulo').value = TEMAS[temaIdx]; salvarRascunho(); $('#escTexto').focus(); };
     $('#escTitulo').oninput = salvarRascunho;
@@ -1440,6 +1516,314 @@
   }
 
   if (CODIGO && livroConfigurado) conectarLivro();
+
+  /* ================= SALA PICANTE (chat ao vivo) ================= */
+  const NIVEIS = {
+    leve: { emoji: '😇', nome: 'leve', perg: [
+      'Qual foi a primeira coisa que você reparou em mim?',
+      'Você ficou sorrindo pro celular hoje? Seja sincera(o).',
+      'Que apelido você me daria agora?',
+      'O que você pensou quando rolou aquele "golpe"?',
+      'Você é do tipo que manda mensagem primeiro?',
+      'Como seria nosso primeiro encontro perfeito?',
+      'Abraço demorado ou beijo na testa?',
+      'Que música você me mandaria agora?'
+    ]},
+    picante: { emoji: '😏', nome: 'picante', perg: [
+      'Qual mensagem minha mais mexeu com você até agora?',
+      'Você já ficou relendo nossa conversa?',
+      'O que te conquista mais: papo bom ou olhar?',
+      'Qual a coisa mais ousada que você já fez por alguém?',
+      'Se eu estivesse aí agora, o que você faria?',
+      'O que você acha que eu tô pensando de você agora?',
+      'Ciúmes: muito, pouco ou "eu? nunca" (mentira)?',
+      'Você daria o primeiro passo ou esperaria eu dar?'
+    ]},
+    apimentado: { emoji: '🌶️', nome: 'apimentado', perg: [
+      'Descreve o beijo perfeito em 3 palavras.',
+      'Onde você gostaria de ganhar um beijo agora?',
+      'O que em mim você acha mais atraente?',
+      'Cheiro, voz ou olhar: o que te desmonta?',
+      'Já pensou em mim antes de dormir?',
+      'Prefere me ver arrumado(a) ou de moletom?',
+      'Uma coisa que você faria se eu estivesse do seu lado agora.',
+      'Conta um pensamento sobre mim que você ainda não contou.'
+    ]},
+    ousado: { emoji: '🔥', nome: 'ousado', perg: [
+      'Qual é o seu ponto fraco? Agora eu quero saber.',
+      'Conta um encontro dos sonhos (a versão que dá pra contar 😏)',
+      'Se a gente estivesse sozinhos agora, quem perderia a pose primeiro?',
+      'Beijo devagar ou com pressa?',
+      'O que você sussurraria no meu ouvido?',
+      'Qual o pensamento mais ousado que você já teve sobre mim?',
+      'De 0 a 10, o quanto você quer me ver?',
+      'Verdade ou desafio? (eu já sei o que você vai escolher 😈)'
+    ]}
+  };
+  const sala = {
+    canal: null, conectando: false, msgs: [], nivel: 'picante', sugestao: null, filas: {},
+    outroOnline: false, ghost: '', ghostTimer: null, ultimoDig: 0, digTimer: null, digPend: '', poll: null
+  };
+  const outroDe = q => q === 'pitaya' ? 'gab' : 'pitaya';
+  const salaAtiva = () => $('#picante').classList.contains('ativa');
+  const msMsg = m => new Date(m.criado_em).getTime();
+  const vistoSala = () => store.get('pitaya-sala-visto', 0);
+
+  async function conectarSala() {
+    if (sala.canal || sala.conectando || !CODIGO || !eu() || !livroConfigurado) return;
+    sala.conectando = true;
+    try {
+      const sb = await getSb();
+      const ch = sb.channel('sala-' + CODIGO, { config: { broadcast: { self: false, ack: false }, presence: { key: eu() } } });
+      ch.on('broadcast', { event: 'digitando' }, ({ payload }) => mostrarFantasma(payload))
+        .on('broadcast', { event: 'nova' }, ({ payload }) => receberMsg(payload))
+        .on('broadcast', { event: 'limpou' }, () => { sala.msgs = []; renderMsgs(); })
+        .on('presence', { event: 'sync' }, () => {
+          const st = ch.presenceState();
+          sala.outroOnline = !!(st[outroDe(eu())] && st[outroDe(eu())].length);
+          renderStatusSala(); atualizarStatusSala();
+        })
+        .subscribe(async status => {
+          if (status === 'SUBSCRIBED') { if (salaAtiva()) ch.track({ em: Date.now() }); carregarMsgs(); }
+        });
+      sala.canal = ch;
+      clearInterval(sala.poll);
+      sala.poll = setInterval(() => { if (!document.hidden) carregarMsgs(); }, 15000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && sala.canal) carregarMsgs(); });
+    } catch (e) { toast('não consegui abrir a sala 😵'); }
+    sala.conectando = false;
+  }
+  async function reconectarSala() {
+    if (sala.canal) { const sb = await getSb(); sb.removeChannel(sala.canal); sala.canal = null; }
+    sala.outroOnline = false;
+    if (eu()) conectarSala();
+  }
+  async function carregarMsgs() {
+    if (!CODIGO) return;
+    const sb = await getSb();
+    const { data, error } = await sb.rpc('listar_mensagens', { p_sala: CODIGO });
+    if (error) return;
+    const pendentes = sala.msgs.filter(m => m.pendente || m.erro);
+    sala.msgs = (data || []).concat(pendentes);
+    if (salaAtiva()) renderMsgs();
+    atualizarStatusSala();
+  }
+
+  function receberMsg(m) {
+    if (!m || !m.id || sala.msgs.some(x => x.id === m.id)) return;
+    sala.msgs.push(m);
+    sala.msgs.sort((a, b) => msMsg(a) - msMsg(b));
+    if (m.autor !== eu()) {
+      sala.ghost = '';
+      if (!salaAtiva()) toast(`🌶️ ${NOMES[m.autor].split(' ')[0]} mandou ${m.tipo === 'pergunta' ? 'uma pergunta' : 'mensagem'} na sala`);
+    }
+    if (salaAtiva()) renderMsgs(); 
+    atualizarStatusSala();
+  }
+
+  // ---- digitando ao vivo ----
+  function avisarDigitando(txt) {
+    sala.digPend = txt;
+    const espera = 70 - (Date.now() - sala.ultimoDig);
+    if (espera <= 0) enviarDigitando();
+    else if (!sala.digTimer) sala.digTimer = setTimeout(enviarDigitando, espera);
+  }
+  function enviarDigitando() {
+    sala.digTimer = null; sala.ultimoDig = Date.now();
+    if (sala.canal) sala.canal.send({ type: 'broadcast', event: 'digitando', payload: { autor: eu(), texto: sala.digPend.slice(0, 2000) } });
+  }
+  function mostrarFantasma(p) {
+    if (!p || p.autor === eu()) return;
+    sala.ghost = p.texto || '';
+    clearTimeout(sala.ghostTimer);
+    if (sala.ghost) sala.ghostTimer = setTimeout(() => { sala.ghost = ''; desenharFantasma(); }, 10000);
+    desenharFantasma();
+  }
+  function desenharFantasma() {
+    const chat = $('#salaChat'); if (!chat) return;
+    let g = $('#fantasma');
+    if (!sala.ghost) { if (g) g.remove(); return; }
+    const perto = chat.scrollHeight - chat.scrollTop - chat.clientHeight < 120;
+    if (!g) { g = document.createElement('div'); g.id = 'fantasma'; g.className = 'fantasma'; chat.appendChild(g); }
+    else if (g !== chat.lastElementChild) chat.appendChild(g);
+    g.innerHTML = `<small>${NOMES[outroDe(eu())].split(' ')[0]} está digitando...</small>${esc(sala.ghost)}<span class="cursor"></span>`;
+    if (perto) chat.scrollTop = chat.scrollHeight;
+  }
+
+  // ---- enviar ----
+  async function enviarMsg(tipo, texto, nivel) {
+    texto = (texto || '').trim();
+    if (!texto) return;
+    if (!sala.canal) { toast('a sala ainda tá abrindo, tenta de novo 🙏'); return; }
+    const temp = { id: 'tmp' + Date.now() + Math.random(), autor: eu(), tipo, nivel: nivel || '', texto: texto.slice(0, 2000), criado_em: new Date().toISOString(), pendente: true };
+    sala.msgs.push(temp); renderMsgs(true);
+    sala.digPend = ''; enviarDigitando();
+    const sb = await getSb();
+    const { data, error } = await sb.rpc('enviar_mensagem', { p_sala: CODIGO, p_autor: eu(), p_tipo: tipo, p_nivel: nivel || '', p_texto: temp.texto });
+    const i = sala.msgs.indexOf(temp);
+    if (error || !data) { if (i >= 0) { temp.pendente = false; temp.erro = true; } renderMsgs(); toast('não foi 😵 confere a internet'); return; }
+    const row = Array.isArray(data) ? data[0] : data;
+    if (i >= 0) sala.msgs.splice(i, 1);
+    if (!sala.msgs.some(x => x.id === row.id)) sala.msgs.push(row);
+    sala.msgs.sort((a, b) => msMsg(a) - msMsg(b));
+    renderMsgs(true);
+    sala.canal.send({ type: 'broadcast', event: 'nova', payload: row });
+  }
+
+  // ---- telas ----
+  function abrirSala() {
+    const c = $('#salaCorpo');
+    if (!livroConfigurado) { c.innerHTML = `<div class="papel centro"><div class="emoji-topo">🛠️</div><h1 class="mao">Quase pronta</h1></div>`; return; }
+    if (!CODIGO) {
+      c.innerHTML = `<div class="papel centro"><div class="emoji-topo">🌶️🔐</div><h1 class="mao">Sala picante</h1>
+        <p style="margin-top:10px">Mesma senha do Nosso livro 😏</p>
+        <div class="escrever" style="box-shadow:none;padding:0;margin:18px 0 0"><input id="senhaSala" type="password" autocomplete="off" placeholder="senha" style="text-align:center"></div>
+        <div class="acoes"><button class="btn btn-pri" id="btnSenhaSala">entrar 🌶️</button></div><p class="dica-perdao" id="senhaSalaErro"></p></div>`;
+      const tentar = async () => {
+        if (!(await entrarComSenha($('#senhaSala').value))) { $('#senhaSalaErro').textContent = 'senha errada 🚨 golpe detectado'; return; }
+        conectarLivro(); abrirSala();
+      };
+      $('#btnSenhaSala').onclick = tentar;
+      $('#senhaSala').onkeydown = e => { if (e.key === 'Enter') tentar(); };
+      return;
+    }
+    if (!eu()) {
+      c.innerHTML = `<div class="papel centro"><h1 class="mao">Quem tá entrando?</h1>
+        <div class="quem"><button class="q-pitaya" data-eu="pitaya"><span>🐉</span>sou a Pitaya</button><button class="q-gab" data-eu="gab"><span>🌿</span>sou o Gab</button></div></div>`;
+      c.querySelectorAll('[data-eu]').forEach(b => b.onclick = () => { store.set('pitaya-eu', b.dataset.eu); reconectarSala(); abrirSala(); });
+      return;
+    }
+    const outro = outroDe(eu());
+    c.innerHTML = `
+      <div class="sala">
+        <div class="sala-topo">
+          <div class="sala-av">${outro === 'pitaya' ? '🐉' : '🌿'}<i id="salaOn"></i></div>
+          <div class="sala-nome"><b>${NOMES[outro].split(' ')[0]}</b><span id="salaStatus">conectando...</span></div>
+          <button class="sala-limpar" id="salaLimpar">🧹 apagar</button>
+        </div>
+        <div class="sala-chat" id="salaChat"></div>
+        <div class="sala-baixo">
+          <div class="niveis" id="niveis">
+            ${Object.entries(NIVEIS).map(([k, n]) => `<button data-nivel="${k}" class="${k === sala.nivel ? 'on' : ''}">${n.emoji} ${n.nome}</button>`).join('')}
+            <button class="sortear" id="sortear">🎲 pergunta</button>
+          </div>
+          <div class="sugestao" id="sugestao">
+            <div class="txt" id="sugTxt"></div>
+            <div class="acoes-s"><button class="mandar" id="sugMandar">mandar 💌</button><button id="sugOutra">outra 🎲</button><button id="sugFechar">✕</button></div>
+          </div>
+          <div class="compor">
+            <textarea id="salaInput" rows="1" maxlength="2000" placeholder="escreve... ela vê ao vivo 👀"></textarea>
+            <button class="enviar" id="salaEnviar" aria-label="Enviar"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.99.99 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="sala-aviso">tudo que você digita aparece ao vivo pro outro, até antes de enviar 👀<br>🧹 "apagar" limpa a conversa pros dois</p>`;
+    $('#salaInput').placeholder = `escreve... ${outro === 'pitaya' ? 'ela' : 'ele'} vê ao vivo 👀`;
+
+    const inp = $('#salaInput');
+    const autoAltura = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; };
+    inp.oninput = () => { autoAltura(); avisarDigitando(inp.value); };
+    inp.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !/Mobi|Android/i.test(navigator.userAgent)) { e.preventDefault(); mandarDoInput(); } };
+    inp.onblur = () => { if (!inp.value) avisarDigitando(''); };
+    $('#salaEnviar').onclick = mandarDoInput;
+    function mandarDoInput() { const t = inp.value; inp.value = ''; autoAltura(); enviarMsg('msg', t); inp.focus(); }
+
+    $('#niveis').querySelectorAll('[data-nivel]').forEach(b => b.onclick = () => {
+      sala.nivel = b.dataset.nivel;
+      $('#niveis').querySelectorAll('[data-nivel]').forEach(x => x.classList.toggle('on', x === b));
+      if ($('#sugestao').classList.contains('on')) sortearPergunta();
+    });
+    $('#sortear').onclick = sortearPergunta;
+    $('#sugOutra').onclick = sortearPergunta;
+    $('#sugFechar').onclick = () => $('#sugestao').classList.remove('on');
+    $('#sugMandar').onclick = () => { enviarMsg('pergunta', sala.sugestao, sala.nivel); $('#sugestao').classList.remove('on'); };
+
+    const lim = $('#salaLimpar');
+    lim.onclick = async () => {
+      if (!lim.classList.contains('confirmar')) { lim.classList.add('confirmar'); lim.textContent = 'apagar tudo? toca de novo'; setTimeout(() => { lim.classList.remove('confirmar'); lim.textContent = '🧹 apagar'; }, 3000); return; }
+      const sb = await getSb();
+      const { error } = await sb.rpc('limpar_sala', { p_sala: CODIGO });
+      if (error) { toast('não deu pra apagar 😵'); return; }
+      sala.msgs = []; renderMsgs();
+      sala.canal && sala.canal.send({ type: 'broadcast', event: 'limpou', payload: {} });
+      toast('conversa apagada 🧹');
+    };
+
+    renderMsgs(true);
+    renderStatusSala();
+    if (!sala.canal) conectarSala(); else { sala.canal.track({ em: Date.now() }); carregarMsgs(); }
+  }
+  function sairDaSala() {
+    if (sala.canal) { sala.canal.untrack(); }
+    const inp = $('#salaInput'); if (inp && inp.value) avisarDigitando('');
+  }
+
+  function sortearPergunta() {
+    const n = sala.nivel;
+    if (!sala.filas[n] || !sala.filas[n].length) sala.filas[n] = [...NIVEIS[n].perg].sort(() => Math.random() - .5);
+    sala.sugestao = sala.filas[n].pop();
+    $('#sugTxt').textContent = `${NIVEIS[n].emoji} ${sala.sugestao}`;
+    $('#sugestao').classList.add('on');
+  }
+
+  function rotuloDia(d) {
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const dia = new Date(d); dia.setHours(0, 0, 0, 0);
+    const diff = Math.round((hoje - dia) / 86400000);
+    return diff === 0 ? 'hoje' : diff === 1 ? 'ontem' : dia.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  }
+  function renderMsgs(forcarDescer) {
+    const chat = $('#salaChat'); if (!chat) return;
+    const perto = forcarDescer || chat.scrollHeight - chat.scrollTop - chat.clientHeight < 160;
+    if (!sala.msgs.length) {
+      chat.innerHTML = `<div class="sala-vazio"><span class="mao">a sala tá vazia 😏</span>manda uma mensagem ou toca em 🎲 pergunta pra começar</div>`;
+      desenharFantasma(); return;
+    }
+    let ultimoDia = '', html = '';
+    const ultimaPergOutro = [...sala.msgs].reverse().find(m => m.tipo === 'pergunta' && m.autor !== eu());
+    sala.msgs.forEach(m => {
+      const d = new Date(m.criado_em), rot = rotuloDia(d);
+      if (rot !== ultimoDia) { html += `<div class="sala-dia">${rot}</div>`; ultimoDia = rot; }
+      const minha = m.autor === eu();
+      const hora = m.pendente ? 'enviando...' : m.erro ? 'não enviada ⚠️' : d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const cls = `bolha ${minha ? 'minha' : 'dela'} ${m.tipo === 'pergunta' ? 'pergunta' : ''} ${m.pendente ? 'pendente' : ''} ${m.erro ? 'erro' : ''}`;
+      if (m.tipo === 'pergunta') {
+        const nv = NIVEIS[m.nivel] || NIVEIS.picante;
+        html += `<div class="${cls}"><span class="lbl">${nv.emoji} pergunta ${nv.nome}</span><span class="txt">${esc(m.texto)}</span>
+          ${!minha && m === ultimaPergOutro ? `<div class="resp-rapida"><button data-resp>responder ✍️</button><button data-passo>🙈 passo</button></div>` : ''}
+          <span class="hora">${hora}</span></div>`;
+      } else {
+        html += `<div class="${cls}">${esc(m.texto)}<span class="hora">${hora}</span></div>`;
+      }
+    });
+    chat.innerHTML = html;
+    const r = chat.querySelector('[data-resp]'); if (r) r.onclick = () => $('#salaInput').focus();
+    const p = chat.querySelector('[data-passo]'); if (p) p.onclick = () => enviarMsg('msg', '🙈 passo essa... por enquanto 😏');
+    desenharFantasma();
+    if (perto) chat.scrollTop = chat.scrollHeight;
+    if (salaAtiva() && !document.hidden) {
+      const ultimo = sala.msgs.filter(m => !m.pendente && !m.erro).map(msMsg).pop();
+      if (ultimo) store.set('pitaya-sala-visto', Math.max(ultimo, vistoSala()));
+      atualizarStatusSala();
+    }
+  }
+  function renderStatusSala() {
+    const st = $('#salaStatus'), on = $('#salaOn'); if (!st) return;
+    const nome = NOMES[outroDe(eu())].split(' ')[0];
+    if (!sala.canal) { st.textContent = 'conectando...'; on.classList.remove('on'); return; }
+    st.textContent = sala.outroOnline ? 'tá aqui na sala agora 🔥' : `${nome} não tá na sala agora`;
+    on.classList.toggle('on', sala.outroOnline);
+  }
+  function atualizarStatusSala() {
+    const s6 = $('#status6'); if (!s6) return;
+    if (!CODIGO) { s6.className = 'selo-status'; s6.textContent = '🔐 mesma senha do livro'; return; }
+    const n = eu() ? sala.msgs.filter(m => m.autor !== eu() && !m.pendente && msMsg(m) > vistoSala()).length : 0;
+    if (n) { s6.className = 'selo-status'; s6.innerHTML = `<span class="ponto"></span>${n} mensage${n > 1 ? 'ns novas' : 'm nova'} 🌶️`; }
+    else if (sala.outroOnline) { s6.className = 'selo-status ok'; s6.textContent = `🟢 ${NOMES[outroDe(eu())].split(' ')[0]} tá na sala`; }
+    else { s6.className = 'selo-status ok'; s6.textContent = 'entra que eu tô esperando 😏'; }
+  }
+
+  if (CODIGO && eu() && livroConfigurado) conectarSala();
 
   /* ================= INÍCIO ================= */
   go(location.hash === '#potinho' ? 'potinho' : location.hash.startsWith('#livro') ? 'livro' : 'home');
