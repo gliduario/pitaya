@@ -490,6 +490,25 @@
   .compor .enviar:active { transform: scale(.88); }
   .compor .enviar svg { width: 20px; height: 20px; }
   .sala-aviso { text-align: center; font-size: 12px; color: var(--tinta-suave); margin-top: 12px; line-height: 1.5; }
+
+  /* ---------- MENU EM GRADE ---------- */
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .menu-grid .opcao { flex-direction: column; align-items: flex-start; gap: 10px; margin: 0; padding: 16px 14px 14px; border-radius: 22px; }
+  .menu-grid .opcao::after { width: 90px; height: 90px; right: -34px; top: -34px; }
+  .menu-grid .ico { width: 50px; height: 50px; font-size: 26px; border-radius: 16px; }
+  .menu-grid .seta, .menu-grid .opcao-desc { display: none; }
+  .menu-grid .opcao-txt { display: flex; flex-direction: column; height: 100%; width: 100%; }
+  .menu-grid .opcao-num { font-size: 10.5px; }
+  .menu-grid .opcao-titulo { font-size: 15.5px; line-height: 1.2; margin-bottom: 0; }
+  .menu-grid .selo-status { margin-top: auto; padding-top: 4px; font-size: 11px; padding: 5px 8px; line-height: 1.25; align-self: flex-start; }
+  .menu-grid .opcao-titulo + .opcao-desc + .selo-status { margin-top: 10px; }
+  .hero { margin-bottom: 18px; }
+  .pitaya-svg { width: 100px; height: 100px; }
+  .hero h1 { font-size: 50px; }
+  .contador { padding: 14px 14px 12px; margin-bottom: 14px; }
+  .contador-grid { margin: 10px 0 8px; }
+  .contador-grid b { font-size: 22px; }
+  @media (max-width: 340px) { .menu-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -552,6 +571,7 @@
         <div class="contador-marco" id="cMarco"></div>
       </div>
 
+      <div class="menu-grid">
       <button class="opcao" data-go="envelope">
         <span class="ico">💌</span>
         <span class="opcao-txt">
@@ -617,6 +637,8 @@
         </span>
         <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
+
+      </div>
 
       <p class="rodape">feito com carinho e zero golpe 🐉</p>
     </div>
