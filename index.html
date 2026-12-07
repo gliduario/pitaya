@@ -2,371 +2,523 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pra Pitayzinha 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF8F3">
+<title>Cantinho da Pitayzinha 🐉</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --rosa: #d81b7f;
-    --rosa-escuro: #a3105c;
-    --rosinha: #fde3f0;
-    --verde: #5fae3f;
-    --verde-escuro: #2f7a2c;
-    --verdinho: #e4f3d8;
-    --creme: #fffdf9;
-    --texto: #3d1530;
+    --magenta: #D6246E;
+    --magenta-esc: #9E1150;
+    --magenta-claro: #FCE1EC;
+    --verde: #5BA640;
+    --verde-esc: #2F6F2A;
+    --verde-claro: #E4F2DA;
+    --creme: #FFF8F3;
+    --papel: #FFFFFF;
+    --tinta: #3B1530;
+    --tinta-suave: #7D5A6B;
+    --cinza: #EFE8E5;
+    --raio: 24px;
+    --sombra: 0 14px 40px rgba(110, 15, 60, .12), 0 2px 6px rgba(110, 15, 60, .06);
+    --mola: cubic-bezier(.2, .9, .25, 1.2);
+    --suave: cubic-bezier(.2, .8, .2, 1);
   }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
   body {
-    min-height: 100vh;
-    display: flex; align-items: center; justify-content: center;
-    background:
-      radial-gradient(circle at 15% 15%, #ffc7e2 0%, transparent 42%),
-      radial-gradient(circle at 85% 85%, #d6efc4 0%, transparent 45%),
-      radial-gradient(rgba(61, 21, 48, .07) 1.6px, transparent 2px) 0 0 / 34px 34px,
-      #fff6fa;
-    font-family: "Quicksand", system-ui, sans-serif;
-    color: var(--texto);
-    padding: 20px;
+    min-height: 100dvh;
+    font-family: "Nunito", system-ui, -apple-system, sans-serif;
+    color: var(--tinta);
+    background-color: var(--creme);
+    background-image: radial-gradient(rgba(59, 21, 48, .07) 1.4px, transparent 1.9px);
+    background-size: 30px 30px;
     overflow-x: hidden;
   }
+  body::before {
+    content: ""; position: fixed; inset: -20%; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(40% 35% at 10% 10%, rgba(214, 36, 110, .18), transparent 70%),
+      radial-gradient(35% 30% at 95% 90%, rgba(91, 166, 64, .18), transparent 70%);
+  }
+  button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+  button:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; }
 
-  /* corações flutuando no fundo */
-  .flutuante {
-    position: fixed; bottom: -40px; pointer-events: none; z-index: 0;
-    animation: subir linear infinite; opacity: .7;
+  /* ---------- estrutura ---------- */
+  main {
+    max-width: 440px; margin: 0 auto;
+    padding: calc(76px + env(safe-area-inset-top)) 18px calc(32px + env(safe-area-inset-bottom));
   }
-  @keyframes subir {
-    0%   { transform: translateY(0) translateX(0) scale(.8); opacity: 0; }
-    10%  { opacity: .7; }
-    50%  { transform: translateY(-55vh) translateX(20px) scale(1); }
-    100% { transform: translateY(-115vh) translateX(-15px) scale(.9); opacity: 0; }
-  }
+  main.no-home { padding-top: calc(30px + env(safe-area-inset-top)); }
+  .tela { display: none; }
+  .tela.ativa { display: block; animation: entrar .55s var(--suave); }
+  @keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  .tela { display: none; position: relative; z-index: 1; width: 100%; max-width: 420px; }
-  .tela.ativa { display: block; animation: aparecer .6s ease; }
-  @keyframes aparecer {
-    from { opacity: 0; transform: translateY(16px) scale(.97); }
-    to   { opacity: 1; transform: none; }
-  }
+  .stagger > * { opacity: 0; animation: subir .6s var(--suave) forwards; animation-delay: calc(var(--i, 0) * 110ms + 120ms); }
+  @keyframes subir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-  /* envelope */
-  .envelope-wrap { text-align: center; cursor: pointer; }
-  .envelope {
-    width: 260px; height: 170px; margin: 0 auto 22px;
-    background: var(--rosa); border-radius: 14px; position: relative;
-    box-shadow: 0 18px 40px rgba(163, 16, 92, .32);
-    animation: balancar 2.4s ease-in-out infinite;
+  /* ---------- topo ---------- */
+  .topbar {
+    position: fixed; inset: 0 0 auto 0; z-index: 30;
+    padding-top: env(safe-area-inset-top);
+    background: rgba(255, 248, 243, .82);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(158, 17, 80, .08);
   }
-  .envelope::before {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(135deg, transparent 49.5%, #e84797 50%) left / 50% 100% no-repeat,
-                linear-gradient(225deg, transparent 49.5%, #e84797 50%) right / 50% 100% no-repeat;
-    border-radius: 14px;
+  .topbar[hidden] { display: none; }
+  .topbar-in { max-width: 440px; margin: 0 auto; height: 58px; padding: 0 14px; display: flex; align-items: center; gap: 10px; }
+  .voltar {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px 8px 10px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    background: var(--papel); color: var(--magenta-esc); box-shadow: 0 2px 8px rgba(110, 15, 60, .1);
   }
-  .envelope::after {
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100px;
-    background: var(--verde);
+  .voltar svg { width: 16px; height: 16px; }
+  .topbar-titulo { flex: 1; font-weight: 800; font-size: 15px; text-align: center; color: var(--tinta); }
+  .passos { display: flex; gap: 5px; min-width: 70px; justify-content: flex-end; }
+  .passos i { width: 8px; height: 8px; border-radius: 99px; background: var(--magenta-claro); transition: all .3s var(--suave); }
+  .passos i.on { background: var(--magenta); width: 18px; }
+
+  /* ---------- tipografia ---------- */
+  .mao { font-family: "Caveat", cursive; font-weight: 700; }
+  h1.mao { font-size: 42px; line-height: 1.05; color: var(--magenta-esc); }
+  .papel p { font-size: 17px; line-height: 1.75; }
+  .papel p + p { margin-top: 12px; }
+  .centro { text-align: center; }
+  .suave { color: var(--tinta-suave); }
+
+  /* ---------- papel (cartão) ---------- */
+  .papel {
+    position: relative; background: var(--papel); border-radius: var(--raio);
+    padding: 34px 24px 26px; box-shadow: var(--sombra);
+  }
+  .papel::before {
+    content: ""; position: absolute; top: -11px; left: 50%; width: 96px; height: 24px;
+    transform: translateX(-50%) rotate(-3deg);
+    background: rgba(91, 166, 64, .55); border-radius: 3px;
+    mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent 0);
+  }
+  .emoji-topo { font-size: 52px; text-align: center; line-height: 1; margin-bottom: 10px; }
+
+  /* ---------- botões ---------- */
+  .acoes { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .btn {
+    min-height: 54px; padding: 14px 24px; border-radius: 999px;
+    font-weight: 800; font-size: 16px; letter-spacing: .2px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    transition: transform .2s var(--mola), box-shadow .2s;
+  }
+  .btn:active { transform: scale(.96); }
+  .btn-pri { background: var(--magenta); color: #fff; box-shadow: 0 8px 20px rgba(214, 36, 110, .35); }
+  .btn-sec { background: var(--verde-claro); color: var(--verde-esc); }
+  .btn-link { min-height: 44px; color: var(--magenta-esc); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- HOME ---------- */
+  .hero { text-align: center; margin-bottom: 26px; }
+  .pitaya-svg { width: 132px; height: 132px; margin: 0 auto 6px; display: block; animation: flutuar 3.4s ease-in-out infinite; filter: drop-shadow(0 12px 18px rgba(158, 17, 80, .22)); }
+  @keyframes flutuar { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+  .saudacao { font-size: 13px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; color: var(--verde-esc); }
+  .hero h1 { font-family: "Caveat", cursive; font-weight: 700; font-size: 58px; line-height: 1; color: var(--magenta-esc); margin-top: 2px; }
+  .hero p { margin-top: 8px; color: var(--tinta-suave); font-size: 15px; }
+
+  .opcao {
+    width: 100%; display: flex; align-items: center; gap: 16px; text-align: left;
+    background: var(--papel); border-radius: 22px; padding: 18px 16px 18px 18px; margin-bottom: 14px;
+    box-shadow: var(--sombra); position: relative; overflow: hidden;
+    transition: transform .25s var(--mola);
+  }
+  .opcao:active { transform: scale(.98); }
+  @media (hover: hover) { .opcao:hover { transform: translateY(-3px); } }
+  .opcao::after {
+    content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%;
+    background: var(--magenta-claro); opacity: .55; z-index: 0;
+  }
+  .opcao.verde::after { background: var(--verde-claro); }
+  .opcao > * { position: relative; z-index: 1; }
+  .ico {
+    width: 58px; height: 58px; flex-shrink: 0; border-radius: 18px; display: grid; place-items: center;
+    font-size: 30px; background: var(--magenta-claro);
+  }
+  .opcao.verde .ico { background: var(--verde-claro); }
+  .opcao-txt { flex: 1; min-width: 0; }
+  .opcao-num { font-size: 11px; font-weight: 800; letter-spacing: 1.4px; color: var(--tinta-suave); text-transform: uppercase; }
+  .opcao-titulo { display: block; font-weight: 800; font-size: 17px; line-height: 1.25; color: var(--tinta); margin: 2px 0 4px; }
+  .opcao-desc { display: block; font-size: 13.5px; line-height: 1.4; color: var(--tinta-suave); }
+  .selo-status {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 10px;
+    font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    background: var(--magenta-claro); color: var(--magenta-esc);
+  }
+  .selo-status.ok { background: var(--verde-claro); color: var(--verde-esc); }
+  .selo-status .ponto { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulsar 1.4s ease-in-out infinite; }
+  @keyframes pulsar { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: .4; } }
+  .seta { width: 22px; height: 22px; color: var(--magenta); flex-shrink: 0; }
+  .rodape { text-align: center; font-size: 13px; color: var(--tinta-suave); margin-top: 22px; }
+
+  /* ---------- ENVELOPE ---------- */
+  .env-wrap { text-align: center; padding-top: 30px; }
+  .env-wrap .mao.titulo { font-size: 36px; color: var(--magenta-esc); margin-bottom: 30px; }
+  .env {
+    width: 270px; height: 175px; margin: 70px auto 26px; position: relative; cursor: pointer;
+    perspective: 900px; animation: balancar 2.6s ease-in-out infinite;
+  }
+  .env.aberto { animation: none; }
+  @keyframes balancar { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-5px); } }
+  .env-fundo { position: absolute; inset: 0; background: var(--magenta-esc); border-radius: 14px; box-shadow: 0 20px 40px rgba(158, 17, 80, .3); }
+  .env-carta {
+    position: absolute; left: 14px; right: 14px; top: 12px; height: 150px; z-index: 2;
+    background: var(--papel); border-radius: 10px;
+    background-image: radial-gradient(rgba(59, 21, 48, .12) 1.3px, transparent 1.8px); background-size: 18px 18px;
+    display: grid; place-items: center; font-family: "Caveat", cursive; font-size: 26px; color: var(--magenta-esc);
+    transition: transform .8s var(--suave) .35s;
+  }
+  .env-frente {
+    position: absolute; inset: 0; z-index: 3; border-radius: 14px;
+    background: linear-gradient(160deg, #E8478F, var(--magenta));
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+  }
+  .env-aba {
+    position: absolute; left: 0; right: 0; top: 0; height: 105px; z-index: 4;
+    background: linear-gradient(180deg, #74BD57, var(--verde));
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     border-radius: 14px 14px 0 0;
+    transform-origin: top; transition: transform .6s var(--suave), z-index 0s .3s;
   }
-  .selo {
-    position: absolute; left: 50%; top: 72px; transform: translateX(-50%);
-    font-size: 40px; z-index: 2;
-  }
-  @keyframes balancar {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg) translateY(-4px); }
-  }
-  .dica { font-family: "Caveat", cursive; font-size: 28px; color: var(--rosa-escuro); }
-  .dica small { display: block; font-family: "Quicksand", sans-serif; font-size: 14px; opacity: .7; margin-top: 4px; }
+  .env-coracao { position: absolute; left: 50%; top: 82px; z-index: 5; transform: translateX(-50%); font-size: 36px; transition: opacity .2s; }
+  .env.aberto .env-aba { transform: rotateX(180deg); z-index: 1; }
+  .env.aberto .env-coracao { opacity: 0; }
+  .env.aberto .env-carta { transform: translateY(-95px); }
+  .dica-toque { font-weight: 700; color: var(--tinta-suave); font-size: 15px; animation: piscar 1.8s ease-in-out infinite; }
+  @keyframes piscar { 50% { opacity: .45; } }
 
-  /* cartinha */
-  .carta {
-    background: var(--creme);
-    border-radius: 22px;
-    padding: 34px 28px 28px;
-    box-shadow: 0 18px 50px rgba(120, 20, 70, .16), 0 0 0 6px var(--rosa);
-    position: relative;
-    background-image: radial-gradient(rgba(40, 25, 35, .09) 1.5px, transparent 2px);
-    background-size: 28px 28px;
-  }
-  .carta::before {
-    content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg);
-    width: 90px; height: 24px; background: rgba(95, 174, 63, .6); border-radius: 3px;
-  }
-  .carta h1 {
-    font-family: "Caveat", cursive; font-weight: 700;
-    font-size: 40px; color: var(--rosa-escuro); line-height: 1.1; margin-bottom: 14px; text-align: center;
-  }
-  .carta p { font-size: 17px; line-height: 1.75; margin-bottom: 12px; }
-  .carta .grande { font-family: "Caveat", cursive; font-size: 30px; line-height: 1.3; color: var(--rosa-escuro); }
-  .riso {
-    display: inline-block; font-weight: 700; color: var(--rosa);
-    animation: tremer .5s ease-in-out infinite;
-  }
-  @keyframes tremer {
-    0%, 100% { transform: rotate(-2deg); }
-    50% { transform: rotate(2deg) scale(1.04); }
-  }
+  /* ---------- CARTA: golpe ---------- */
+  .golpe-palavra { color: var(--magenta); font-weight: 800; }
+  .ou-nao { font-family: "Caveat", cursive; font-weight: 700; font-size: 44px; line-height: 1.1; color: var(--magenta-esc); text-align: center; margin-top: 18px !important; }
+  .ou-nao .hahaha { display: inline-block; color: var(--magenta); animation: chacoalhar .45s ease-in-out infinite; }
+  @keyframes chacoalhar { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) scale(1.06); } }
+
+  .golpometro { margin-top: 18px; background: var(--creme); border-radius: 16px; padding: 14px 16px; }
+  .golpometro-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+  .golpometro-top span:last-child { color: var(--magenta); }
+  .barra { height: 12px; border-radius: 99px; background: var(--cinza); margin-top: 8px; overflow: hidden; }
+  .barra i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--verde), #F2B33D, var(--magenta)); animation: medir 3.2s ease-in-out infinite; }
+  @keyframes medir { 0% { width: 8%; } 30% { width: 96%; } 45% { width: 20%; } 70% { width: 88%; } 100% { width: 8%; } }
+
+  .carimbo-wrap { text-align: center; margin-top: 18px !important; }
   .carimbo {
-    display: inline-block; margin: 6px 0 14px;
-    border: 2.5px dashed var(--verde); color: var(--verde-escuro);
-    padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
-    transform: rotate(-4deg); background: #fff;
+    display: inline-block; padding: 8px 14px; border-radius: 10px;
+    border: 3px double var(--verde-esc); color: var(--verde-esc);
+    font-size: 12.5px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; line-height: 1.35;
+    transform: rotate(-6deg); opacity: 0;
   }
-  .emoji-topo { text-align: center; font-size: 54px; margin-bottom: 6px; }
-  .assinatura { font-family: "Caveat", cursive; font-size: 26px; text-align: right; color: var(--rosa-escuro); margin-top: 8px; }
+  .tela.ativa .carimbo { animation: carimbar .45s var(--mola) 1.3s forwards; }
+  @keyframes carimbar { from { opacity: 0; transform: rotate(-6deg) scale(2.4); } to { opacity: .9; transform: rotate(-6deg) scale(1); } }
 
-  .botoes { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; min-height: 52px; }
-  button {
-    font-family: "Quicksand", sans-serif;
-    border: none; border-radius: 999px; padding: 13px 26px;
-    font-size: 16px; font-weight: 700; cursor: pointer;
-    transition: transform .15s, box-shadow .15s;
-  }
-  .btn-rosa { background: var(--rosa); color: #fff; box-shadow: 0 6px 16px rgba(216, 27, 127, .35); }
-  .btn-rosa:hover { transform: translateY(-2px) scale(1.04); }
-  .btn-claro { background: var(--verdinho); color: var(--verde-escuro); }
-  #nao, #nao2 { transition: left .2s, top .2s; }
-  #nao { animation: provocar 1.6s ease-in-out infinite; }
-  @keyframes provocar {
-    0%, 70%, 100% { transform: none; }
-    75% { transform: rotate(-8deg) translateX(-3px); }
-    85% { transform: rotate(8deg) translateX(3px); }
-  }
-  .ps { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--verdinho); }
+  /* ---------- CARTA: sério ---------- */
+  .destaque { font-family: "Caveat", cursive; font-size: 27px !important; line-height: 1.3 !important; color: var(--magenta-esc); padding: 6px 0 6px 14px; border-left: 4px solid var(--verde); }
+  .assinatura { font-family: "Caveat", cursive; font-size: 26px; color: var(--magenta-esc); text-align: right; margin-top: 18px !important; }
 
-  .explosao { position: fixed; pointer-events: none; z-index: 5; font-size: 26px; animation: voar 1.4s ease-out forwards; }
-  @keyframes voar {
-    to { transform: translate(var(--dx), var(--dy)) scale(.4) rotate(var(--rot)); opacity: 0; }
-  }
+  /* ---------- CARTA: perdoa ---------- */
+  .duo { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 26px; min-height: 64px; }
+  .duo .btn { min-width: 130px; }
+  #sim { transition: transform .35s var(--mola); }
+  #nao { animation: provocar 1.8s ease-in-out infinite; }
+  @keyframes provocar { 0%, 72%, 100% { transform: none; } 78% { transform: rotate(-9deg); } 86% { transform: rotate(9deg); } 92% { transform: rotate(-4deg); } }
+  .fugindo { position: fixed !important; z-index: 50; animation: none !important; transition: left .22s var(--suave), top .22s var(--suave) !important; box-shadow: 0 8px 20px rgba(47, 111, 42, .25); }
+  .dica-perdao { text-align: center; font-size: 14px; color: var(--tinta-suave); min-height: 22px; margin-top: 14px; font-weight: 700; }
 
-  /* potinho de 30 dias */
-  .dia-label { text-align: center; font-weight: 700; color: var(--verde-escuro); font-size: 14px; letter-spacing: .5px; margin-bottom: 10px; }
-  .msg-dia {
-    font-family: "Caveat", cursive; font-size: 27px; line-height: 1.35; color: var(--texto);
-    background: #fff; border-radius: 16px; padding: 18px 18px; margin: 6px 0 18px;
-    border: 2px solid var(--rosinha); min-height: 120px;
-  }
-  .grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-  .bolinha {
-    aspect-ratio: 1; border-radius: 50%; border: none; padding: 0;
-    font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: transform .15s;
-  }
-  .bolinha.aberta { background: var(--rosinha); color: var(--rosa-escuro); }
-  .bolinha.hoje { background: var(--rosa); color: #fff; box-shadow: 0 0 0 3px var(--verde); }
-  .bolinha.selecionada { outline: 3px solid var(--verde-escuro); outline-offset: 2px; }
-  .bolinha.trancada { background: #f1ece9; color: #b8a9a3; font-size: 14px; }
-  .bolinha:hover { transform: scale(1.1); }
-  .bolinha.balanca { animation: tremer .3s ease-in-out 2; }
-  .aviso { text-align: center; font-size: 14px; min-height: 22px; margin-top: 12px; color: var(--rosa-escuro); font-weight: 600; }
-  .link-leve { background: none; color: var(--rosa-escuro); text-decoration: underline; padding: 6px; font-size: 14px; box-shadow: none; }
+  /* ---------- CARTA: final ---------- */
+  .ps { margin-top: 22px; padding: 16px; border-radius: 16px; background: var(--creme); text-align: center; }
+  .ps p { font-size: 15px !important; }
+  .ps .btn { margin-top: 12px; min-height: 46px; }
 
-  /* menuzinho */
-  .menu-titulo { font-family: "Caveat", cursive; font-weight: 700; font-size: 46px; color: var(--rosa-escuro); text-align: center; line-height: 1.05; }
-  .menu-sub { text-align: center; margin: 6px 0 22px; font-size: 15px; }
-  .opcao {
-    width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
-    background: #fff; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px;
-    border: 2px solid var(--rosinha); box-shadow: 0 6px 16px rgba(120, 20, 70, .08);
-    color: var(--texto);
+  /* ---------- POTINHO ---------- */
+  .pote-topo { text-align: center; margin-bottom: 20px; }
+  .pote-topo p { color: var(--tinta-suave); margin-top: 6px; font-size: 15px; line-height: 1.5; }
+
+  .bilhete { perspective: 1100px; cursor: pointer; margin-bottom: 22px; }
+  .bilhete-in { display: grid; transition: transform .8s var(--suave); transform-style: preserve-3d; }
+  .bilhete.aberto .bilhete-in { transform: rotateY(180deg); }
+  .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: var(--raio); min-height: 210px; }
+  .frente {
+    background: linear-gradient(145deg, #E8478F, var(--magenta) 55%, var(--magenta-esc));
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: 0 16px 36px rgba(158, 17, 80, .3); position: relative; overflow: hidden;
   }
-  .opcao:hover { transform: translateY(-2px); border-color: var(--rosa); }
-  .opcao .ico { font-size: 34px; flex-shrink: 0; }
-  .opcao b { display: block; font-size: 17px; color: var(--rosa-escuro); }
-  .opcao span.desc { font-weight: 500; font-size: 13.5px; opacity: .8; }
-  #btnMenu {
-    position: fixed; top: 14px; left: 14px; z-index: 6; display: none;
-    background: #fff; color: var(--rosa-escuro); padding: 9px 15px; font-size: 14px;
-    border: 2px solid var(--rosinha); box-shadow: 0 4px 12px rgba(120, 20, 70, .12);
+  .frente::before {
+    content: ""; position: absolute; inset: 0; opacity: .25;
+    background-image: radial-gradient(#fff 1.4px, transparent 2px); background-size: 22px 22px;
+  }
+  .frente > * { position: relative; }
+  .frente .mao { font-size: 50px; line-height: 1; }
+  .frente small { font-weight: 800; font-size: 14px; opacity: .92; display: flex; align-items: center; gap: 6px; }
+  .verso {
+    transform: rotateY(180deg); background: var(--papel); box-shadow: var(--sombra);
+    padding: 22px 22px 24px; display: flex; flex-direction: column;
+    border: 2px solid var(--magenta-claro);
+  }
+  .verso-label { font-size: 12px; font-weight: 800; letter-spacing: 1.3px; color: var(--verde-esc); }
+  .verso-msg { font-family: "Caveat", cursive; font-size: 28px; line-height: 1.32; margin-top: 10px; color: var(--tinta); flex: 1; }
+  .verso-ass { font-family: "Caveat", cursive; font-size: 22px; color: var(--magenta); text-align: right; margin-top: 8px; }
+
+  .bloco { background: var(--papel); border-radius: var(--raio); padding: 20px 18px; box-shadow: var(--sombra); }
+  .bloco-topo { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .bloco-topo b { font-size: 16px; font-weight: 800; }
+  .bloco-topo span { font-size: 13px; font-weight: 700; color: var(--tinta-suave); }
+  .calendario { display: grid; grid-template-columns: repeat(6, 1fr); gap: 9px; }
+  .dia {
+    aspect-ratio: 1; border-radius: 14px; font-weight: 800; font-size: 15px;
+    display: grid; place-items: center; position: relative;
+    background: var(--magenta-claro); color: var(--magenta-esc);
+    transition: transform .2s var(--mola);
+  }
+  .dia:active { transform: scale(.9); }
+  .dia.lido { background: var(--verde-claro); color: var(--verde-esc); }
+  .dia.lido::after { content: "♥"; position: absolute; right: 4px; top: 1px; font-size: 10px; color: var(--magenta); }
+  .dia.hoje { background: var(--magenta); color: #fff; box-shadow: 0 6px 14px rgba(214, 36, 110, .35); }
+  .dia.hoje.lido::after { color: #fff; }
+  .dia.sel { outline: 3px solid var(--tinta); outline-offset: 2px; }
+  .dia.tranca { background: var(--cinza); color: #B9AAA4; font-size: 14px; }
+  .dia.treme { animation: chacoalhar .18s ease-in-out 3; }
+  .legenda { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 16px; font-size: 12.5px; font-weight: 700; color: var(--tinta-suave); }
+  .legenda span { display: inline-flex; align-items: center; gap: 6px; }
+  .legenda i { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+  .contagem { text-align: center; margin-top: 16px; font-weight: 800; font-size: 14px; color: var(--verde-esc); background: var(--verde-claro); border-radius: 14px; padding: 12px; }
+
+  /* ---------- extras ---------- */
+  .flutuante { position: fixed; bottom: -40px; z-index: -1; pointer-events: none; animation: sobe linear infinite; opacity: 0; }
+  @keyframes sobe {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    10% { opacity: .55; }
+    50% { transform: translateY(-55vh) translateX(18px); }
+    100% { transform: translateY(-115vh) translateX(-14px); opacity: 0; }
+  }
+  .explosao { position: fixed; pointer-events: none; z-index: 60; font-size: 26px; animation: voar 1.4s var(--suave) forwards; }
+  @keyframes voar { to { transform: translate(var(--dx), var(--dy)) scale(.4) rotate(var(--rot)); opacity: 0; } }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 70;
+    transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+    background: var(--tinta); color: #fff; font-weight: 700; font-size: 14px;
+    padding: 12px 18px; border-radius: 999px; max-width: calc(100% - 32px); text-align: center;
+    transition: all .35s var(--suave); box-shadow: 0 10px 30px rgba(59, 21, 48, .3);
+  }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .stagger > * { opacity: 1; }
+    .flutuante { display: none; }
   }
 </style>
 </head>
 <body>
 
-<button id="btnMenu" onclick="ir('t0')">☰ menu</button>
-
-<!-- 0. Menuzinho -->
-<section class="tela ativa" id="t0">
-  <div class="carta">
-    <div class="emoji-topo">🐉</div>
-    <div class="menu-titulo">Cantinho da Pitayzinha</div>
-    <p class="menu-sub">feito com carinho (e zero golpe) 💗</p>
-    <button class="opcao" onclick="ir('t1')">
-      <span class="ico">💌</span>
-      <span><b>O pedido de desculpas e a cartinha</b><span class="desc">muito sincero... ou não kkkk</span></span>
+<!-- Barra do topo (aparece fora do menu) -->
+<header class="topbar" id="topbar" hidden>
+  <div class="topbar-in">
+    <button class="voltar" data-go="home" aria-label="Voltar para o menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      menu
     </button>
-    <button class="opcao" onclick="abrirPotinho()">
-      <span class="ico">🫙</span>
-      <span><b>Um carinho por dia</b><span class="desc">uma mensagem nova todo dia, pra quando bater a tristeza</span></span>
-    </button>
+    <span class="topbar-titulo" id="topTitulo"></span>
+    <span class="passos" id="passos" aria-hidden="true"></span>
   </div>
-</section>
+</header>
 
-<!-- 1. Envelope -->
-<section class="tela" id="t1">
-  <div class="envelope-wrap" onclick="ir('t2')">
-    <div class="envelope"><span class="selo">💗</span></div>
-    <p class="dica">Uma cartinha pra Pitayzinha 🐉
-      <small>toca pra abrir</small></p>
-  </div>
-</section>
+<main id="main">
 
-<!-- 2. O pedido de desculpas -->
-<section class="tela" id="t2">
-  <div class="carta">
-    <div class="emoji-topo">🥺👉👈</div>
-    <h1>Me desculpa, Pitayzinha A_AORIGINAL</h1>
-    <p>...por te chamar de <b>golpe</b>.</p>
-    <p>Eu sei que você não é.</p>
-    <p class="grande">OU NÃO <span class="riso">HAHAHAHA!</span></p>
-    <div style="text-align:center">
-      <span class="carimbo">🔍 investigação de golpe: arquivada (por enquanto)</span>
+  <!-- ================= MENU ================= -->
+  <section class="tela ativa" id="home">
+    <div class="hero stagger">
+      <svg class="pitaya-svg" viewBox="0 0 140 140" aria-hidden="true">
+        <!-- folhinhas -->
+        <path d="M70 22 C62 6, 52 4, 46 10 C56 12, 62 18, 66 28 Z" fill="#5BA640"/>
+        <path d="M72 22 C80 6, 92 4, 98 10 C86 12, 80 18, 76 28 Z" fill="#4A9233"/>
+        <!-- corpo -->
+        <ellipse cx="70" cy="80" rx="46" ry="52" fill="#D6246E"/>
+        <ellipse cx="58" cy="62" rx="16" ry="22" fill="#E8478F" opacity=".6"/>
+        <!-- escamas -->
+        <path d="M28 66 C20 58, 18 50, 22 44 C26 54, 32 58, 38 60 Z" fill="#6DB64F"/>
+        <path d="M112 66 C120 58, 122 50, 118 44 C114 54, 108 58, 102 60 Z" fill="#6DB64F"/>
+        <path d="M30 104 C20 102, 14 96, 14 90 C22 96, 30 98, 36 96 Z" fill="#6DB64F"/>
+        <path d="M110 104 C120 102, 126 96, 126 90 C118 96, 110 98, 104 96 Z" fill="#6DB64F"/>
+        <path d="M54 38 C48 32, 46 26, 48 20 C52 28, 58 32, 62 34 Z" fill="#6DB64F"/>
+        <path d="M86 38 C92 32, 94 26, 92 20 C88 28, 82 32, 78 34 Z" fill="#6DB64F"/>
+        <!-- rostinho -->
+        <ellipse cx="56" cy="84" rx="5" ry="6.5" fill="#3B1530"/>
+        <ellipse cx="84" cy="84" rx="5" ry="6.5" fill="#3B1530"/>
+        <circle cx="57.8" cy="81.5" r="1.8" fill="#fff"/>
+        <circle cx="85.8" cy="81.5" r="1.8" fill="#fff"/>
+        <ellipse cx="46" cy="96" rx="7" ry="4" fill="#FF8DB8" opacity=".85"/>
+        <ellipse cx="94" cy="96" rx="7" ry="4" fill="#FF8DB8" opacity=".85"/>
+        <path d="M63 96 Q70 103 77 96" stroke="#3B1530" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="saudacao" id="saudacao">oi,</div>
+      <h1>Pitayzinha</h1>
+      <p>um cantinho feito só pra você 💗</p>
     </div>
-    <div class="botoes">
-      <button class="btn-rosa" onclick="ir('t3')">tá, agora falando sério 💌</button>
-    </div>
-  </div>
-</section>
 
-<!-- 3. A parte fofa -->
-<section class="tela" id="t3">
-  <div class="carta">
-    <div class="emoji-topo">🌱</div>
-    <h1>Agora sério, Pitayzinha</h1>
-    <p>Esses dias você me disse que tinha se perdido, que não sabia mais quem você era.</p>
-    <p>E eu fiquei pensando nisso. Então deixa eu te contar quem eu vejo quando olho pra você:</p>
-    <p>alguém com um coração enorme, uma risada que melhora o meu dia, um jeitinho único de ser que ninguém mais tem. Isso não sumiu. Tá aí, só um pouquinho escondido debaixo do cansaço.</p>
-    <p>Tudo bem se sentir perdida às vezes. Não precisa ter todas as respostas agora, nem se encontrar com pressa. A gente vai mudando, e tá tudo certo.</p>
-    <p>E enquanto você se reencontra, eu fico aqui do lado, te lembrando de quem você é sempre que você esquecer. 💗</p>
-    <p class="assinatura">com carinho (e zero golpe da minha parte)</p>
-    <div class="botoes">
-      <button class="btn-rosa" onclick="ir('t4')">continuar 🐉</button>
-    </div>
-  </div>
-</section>
+    <div class="stagger">
+      <button class="opcao" data-go="envelope">
+        <span class="ico">💌</span>
+        <span class="opcao-txt">
+          <span class="opcao-num">parte 1</span>
+          <span class="opcao-titulo">O pedido de desculpas e a cartinha</span>
+          <span class="opcao-desc">muito sincero... ou não kkkk</span>
+          <span class="selo-status" id="status1"></span>
+        </span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
 
-<!-- 4. Me perdoa? -->
-<section class="tela" id="t4">
-  <div class="carta" style="text-align:center">
-    <div class="emoji-topo">🥹</div>
-    <h1>Então... me perdoa?</h1>
-    <p>Prometo que só te chamo de golpe de brincadeirinha.</p>
-    <div class="botoes">
-      <button class="btn-rosa" id="sim">Perdoo 💗</button>
-      <button class="btn-claro" id="nao">Não</button>
-    </div>
-  </div>
-</section>
+      <button class="opcao verde" data-go="potinho">
+        <span class="ico">🫙</span>
+        <span class="opcao-txt">
+          <span class="opcao-num">parte 2</span>
+          <span class="opcao-titulo">Um carinho por dia</span>
+          <span class="opcao-desc">30 mensagens, uma por dia, pra quando bater a tristeza</span>
+          <span class="selo-status" id="status2"></span>
+        </span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
 
-<!-- 5. Final -->
-<section class="tela" id="t5">
-  <div class="carta" style="text-align:center">
-    <div class="emoji-topo">🐉💗✨</div>
-    <h1>Ebaaaa!</h1>
-    <p>Sabia que a Pitayzinha original tinha coração mole.</p>
-    <p class="grande">Golpe nenhum, só fofura mesmo 🌿</p>
-    <div class="ps">
-      <p>PS: e se você tivesse clicado em <b>Não</b>? 👀<br>Tenta aí:</p>
-      <div class="botoes">
-        <button class="btn-claro" id="nao2">Não</button>
+      <p class="rodape">feito com carinho e zero golpe 🐉</p>
+    </div>
+  </section>
+
+  <!-- ================= PARTE 1 ================= -->
+
+  <!-- Envelope -->
+  <section class="tela" id="envelope">
+    <div class="env-wrap">
+      <div class="mao titulo">tem uma cartinha pra você</div>
+      <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir a cartinha">
+        <div class="env-fundo"></div>
+        <div class="env-carta">pra Pitayzinha 💗</div>
+        <div class="env-frente"></div>
+        <div class="env-aba"></div>
+        <div class="env-coracao">💗</div>
+      </div>
+      <p class="dica-toque">toque no envelope pra abrir</p>
+    </div>
+  </section>
+
+  <!-- Desculpas (golpe) -->
+  <section class="tela" id="c1">
+    <div class="papel stagger">
+      <div class="emoji-topo">🥺👉👈</div>
+      <h1 class="mao centro">Me desculpa, Pitayzinha A_AORIGINAL</h1>
+      <p class="centro" style="margin-top:14px">...por te chamar de <span class="golpe-palavra">golpe</span>.</p>
+      <p class="centro">Eu sei que você não é.</p>
+      <p class="ou-nao">OU NÃO <span class="hahaha">HAHAHAHA!</span></p>
+      <div class="golpometro" aria-hidden="true">
+        <div class="golpometro-top"><span>golpômetro™</span><span>resultado: inconclusivo 🤔</span></div>
+        <div class="barra"><i></i></div>
+      </div>
+      <div class="carimbo-wrap"><span class="carimbo">investigação de golpe<br>arquivada (por enquanto)</span></div>
+      <div class="acoes">
+        <button class="btn btn-pri" data-go="c2">tá, agora falando sério 💌</button>
       </div>
     </div>
-    <div class="botoes">
-      <button class="btn-rosa" onclick="abrirPotinho()">🫙 ver o carinho de hoje</button>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- 6. Potinho: uma mensagem por dia -->
-<section class="tela" id="t6">
-  <div class="carta">
-    <div class="emoji-topo">🫙🐉</div>
-    <h1>Um carinho por dia</h1>
-    <p style="text-align:center">Pra quando você estiver tristinha (ou não). Uma mensagem nova abre todo dia, por 30 dias.</p>
-    <div class="dia-label" id="diaLabel"></div>
-    <div class="msg-dia" id="msgDia"></div>
-    <div class="grade" id="grade"></div>
-    <div class="aviso" id="aviso"></div>
-    <div class="botoes">
-      <button class="link-leve" onclick="ir('t0')">voltar pro menu 🐉</button>
+  <!-- Parte fofa -->
+  <section class="tela" id="c2">
+    <div class="papel stagger">
+      <div class="emoji-topo">🌱</div>
+      <h1 class="mao centro">Agora, falando sério</h1>
+      <p style="margin-top:14px">Esses dias você me disse que tinha se perdido, que não sabia mais quem você era.</p>
+      <p>Eu fiquei pensando nisso. Então deixa eu te contar quem eu vejo quando olho pra você:</p>
+      <p class="destaque">alguém com um coração enorme, uma risada que melhora o meu dia e um jeitinho que ninguém mais tem.</p>
+      <p>Isso não sumiu. Tá aí, só um pouquinho escondido debaixo do cansaço.</p>
+      <p>Tudo bem se sentir perdida às vezes. Você não precisa ter todas as respostas agora, nem se encontrar com pressa. A gente vai mudando, e tá tudo certo.</p>
+      <p>E enquanto você se reencontra, eu fico aqui do lado, te lembrando de quem você é sempre que você esquecer. 💗</p>
+      <p class="assinatura">com carinho (e zero golpe da minha parte)</p>
+      <div class="acoes">
+        <button class="btn btn-pri" data-go="c3">continuar 🐉</button>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- Me perdoa? -->
+  <section class="tela" id="c3">
+    <div class="papel centro stagger">
+      <div class="emoji-topo">🥹</div>
+      <h1 class="mao">Então... me perdoa?</h1>
+      <p style="margin-top:12px">Prometo que só te chamo de golpe de brincadeirinha.</p>
+      <div class="duo">
+        <button class="btn btn-pri" id="sim">Perdoo 💗</button>
+        <button class="btn btn-sec" id="nao">Não</button>
+      </div>
+      <p class="dica-perdao" id="dicaPerdao"></p>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section class="tela" id="c4">
+    <div class="papel centro stagger">
+      <div class="emoji-topo">🐉💗✨</div>
+      <h1 class="mao">Ebaaaa!</h1>
+      <p style="margin-top:12px">Sabia que a Pitayzinha original tinha coração mole.</p>
+      <p class="mao" style="font-size:30px; color:var(--magenta-esc); line-height:1.25">Golpe nenhum, só fofura mesmo 🌿</p>
+      <div class="ps">
+        <p>PS: e se você tivesse clicado em <b>Não</b>? 👀 Tenta aí:</p>
+        <button class="btn btn-sec" id="nao2">Não</button>
+      </div>
+      <div class="acoes">
+        <button class="btn btn-pri" data-go="potinho">🫙 ver o carinho de hoje</button>
+        <button class="btn btn-link" data-go="home">voltar pro menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PARTE 2 ================= -->
+  <section class="tela" id="potinho">
+    <div class="stagger">
+      <div class="pote-topo">
+        <div class="emoji-topo">🫙</div>
+        <h1 class="mao" style="font-size:44px">Um carinho por dia</h1>
+        <p>Pra quando você estiver tristinha (ou não). Todo dia abre um bilhetinho novo.</p>
+      </div>
+
+      <div class="bilhete" id="bilhete" role="button" tabindex="0" aria-label="Abrir o bilhete">
+        <div class="bilhete-in">
+          <div class="face frente">
+            <span class="mao" id="bDia">Dia 1</span>
+            <small><span>💌</span> toque pra abrir</small>
+          </div>
+          <div class="face verso">
+            <span class="verso-label" id="bLabel"></span>
+            <p class="verso-msg" id="bMsg"></p>
+            <span class="verso-ass">— com carinho 💗</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloco">
+        <div class="bloco-topo"><b>Seus 30 dias</b><span id="progresso"></span></div>
+        <div class="calendario" id="calendario"></div>
+        <div class="legenda">
+          <span><i style="background:var(--magenta)"></i>hoje</span>
+          <span><i style="background:var(--verde-claro)"></i>já lida</span>
+          <span><i style="background:var(--magenta-claro)"></i>liberada</span>
+          <span><i style="background:var(--cinza)"></i>em breve</span>
+        </div>
+        <div class="contagem" id="contagem"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-  function ir(id) {
-    document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
-    document.getElementById(id).classList.add('ativa');
-    document.getElementById('btnMenu').style.display = id === 't0' ? 'none' : 'block';
-    const n = document.getElementById('nao');
-    if (id === 't4' && n) { n.style.display = ''; }
-    else if (n && n.style.position === 'fixed') { n.style.display = 'none'; }
-    const n2 = document.getElementById('nao2');
-    if (n2 && id !== 't5' && n2.style.position === 'fixed') n2.style.display = 'none';
-    if (n2 && id === 't5') n2.style.display = '';
-    window.scrollTo(0, 0);
-  }
-
-  // botão "Não" que foge
-  const nao = document.getElementById('nao');
-  function fazerFugir(btn, frases) {
-    let i = 0;
-    function fugir(e) {
-      if (e) e.preventDefault();
-      btn.textContent = frases[i++ % frases.length];
-      btn.style.animation = 'none';
-      btn.style.position = 'fixed';
-      btn.style.zIndex = 4;
-      btn.style.left = Math.random() * (window.innerWidth - 200) + 10 + 'px';
-      btn.style.top = Math.random() * (window.innerHeight - 70) + 10 + 'px';
-    }
-    btn.addEventListener('mouseenter', fugir);
-    btn.addEventListener('click', fugir);
-    btn.addEventListener('touchstart', fugir, { passive: false });
-  }
-  fazerFugir(nao, ['tem certeza? 🥺', 'pensa direitinho', 'nem vem 😤', 'aperta o outro!', 'golpe é isso aqui 😂']);
-  fazerFugir(document.getElementById('nao2'), ['hihi 😝', 'nunca vai conseguir', 'esse botão é golpe 😂', 'desiste, Pitayzinha', 'o "não" não existe 💗']);
-
-  // "Perdoo" -> explosão de coraçõezinhos
-  document.getElementById('sim').addEventListener('click', (e) => {
-    const r = e.target.getBoundingClientRect();
-    for (let k = 0; k < 28; k++) {
-      const s = document.createElement('div');
-      s.className = 'explosao';
-      s.textContent = ['💗', '🐉', '🌿', '✨', '💕'][k % 5];
-      s.style.left = r.left + r.width / 2 + 'px';
-      s.style.top = r.top + 'px';
-      s.style.setProperty('--dx', (Math.random() - .5) * 500 + 'px');
-      s.style.setProperty('--dy', (Math.random() - .7) * 500 + 'px');
-      s.style.setProperty('--rot', (Math.random() - .5) * 360 + 'deg');
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 1500);
-    }
-    nao.style.display = 'none';
-    setTimeout(() => ir('t5'), 700);
-  });
-
-  // coraçõezinhos subindo no fundo
-  const itens = ['💗', '🌿', '💕', '🐉', '✨'];
-  for (let k = 0; k < 16; k++) {
-    const f = document.createElement('div');
-    f.className = 'flutuante';
-    f.textContent = itens[k % itens.length];
-    f.style.left = Math.random() * 100 + 'vw';
-    f.style.fontSize = 16 + Math.random() * 18 + 'px';
-    f.style.animationDuration = 9 + Math.random() * 9 + 's';
-    f.style.animationDelay = -Math.random() * 15 + 's';
-    document.body.appendChild(f);
-  }
-
-  // ===== Potinho de 30 dias =====
-  // Dia 1 = data abaixo (ano, mês-1, dia). 7 de dezembro de 2026:
+  /* ================= CONFIG ================= */
+  // Dia 1 do potinho (ano, mês - 1, dia). Hoje: 7 de dezembro de 2026.
   const INICIO = new Date(2026, 11, 7);
+
   const MENSAGENS = [
     "Oi, Pitayzinha. Se você tá lendo isso, talvez o dia tenha pesado. Respira fundo comigo: tá tudo bem não estar bem. Hoje você só precisa existir, e isso já é suficiente. 💗",
     "Lembra que você me disse que tinha se perdido? Então, eu te achei várias vezes desde então. Na sua risada, no seu jeito de falar, nas suas manias. Você tá aí.",
@@ -400,55 +552,263 @@
     "Último dia do potinho, mas não do carinho. Esse não tem prazo de validade. Sempre que precisar, é só me chamar. 💗"
   ];
 
-  function diaDeHoje() {
+  /* ================= UTIL ================= */
+  const $ = s => document.querySelector(s);
+  const reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+  function explodir(el, qtd = 28) {
+    if (reduz) return;
+    const r = el.getBoundingClientRect();
+    const itens = ['💗', '🐉', '🌿', '✨', '💕'];
+    for (let k = 0; k < qtd; k++) {
+      const s = document.createElement('div');
+      s.className = 'explosao';
+      s.textContent = itens[k % itens.length];
+      s.style.left = r.left + r.width / 2 - 13 + 'px';
+      s.style.top = r.top + r.height / 2 - 13 + 'px';
+      s.style.setProperty('--dx', (Math.random() - .5) * 520 + 'px');
+      s.style.setProperty('--dy', (Math.random() - .75) * 560 + 'px');
+      s.style.setProperty('--rot', (Math.random() - .5) * 400 + 'deg');
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1500);
+    }
+  }
+
+  /* ================= NAVEGAÇÃO ================= */
+  const FLUXO_CARTA = ['envelope', 'c1', 'c2', 'c3', 'c4'];
+  function go(id) {
+    document.querySelectorAll('.tela').forEach(t => t.classList.toggle('ativa', t.id === id));
+    const home = id === 'home';
+    $('#topbar').hidden = home;
+    $('#main').classList.toggle('no-home', home);
+    $('#topTitulo').textContent = id === 'potinho' ? 'Um carinho por dia' : 'A cartinha';
+
+    const idx = FLUXO_CARTA.indexOf(id);
+    $('#passos').innerHTML = idx >= 0
+      ? FLUXO_CARTA.map((_, i) => `<i class="${i <= idx ? 'on' : ''}"></i>`).join('')
+      : '';
+
+    // reinicia as animações em cascata da tela
+    document.querySelectorAll('#' + id + ' .stagger > *').forEach((el, i) => {
+      el.style.setProperty('--i', i);
+      el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+    });
+
+    if (id !== 'c3') resetFuga(naoBtn);
+    if (id !== 'c4') resetFuga(nao2Btn);
+    if (id === 'c3') { simBtn.style.transform = ''; $('#dicaPerdao').textContent = ''; }
+    if (id === 'envelope') $('#env').classList.remove('aberto');
+    if (id === 'home') atualizarHome();
+    if (id === 'potinho') montarPotinho();
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+  document.addEventListener('click', e => {
+    const alvo = e.target.closest('[data-go]');
+    if (alvo) go(alvo.dataset.go);
+  });
+
+  /* ================= MENU ================= */
+  function saudacao() {
+    const h = new Date().getHours();
+    return h < 5 ? 'boa madrugada,' : h < 12 ? 'bom dia,' : h < 18 ? 'boa tarde,' : 'boa noite,';
+  }
+  function atualizarHome() {
+    $('#saudacao').textContent = saudacao();
+
+    const s1 = $('#status1');
+    if (store.get('pitaya-perdoou', false)) { s1.className = 'selo-status ok'; s1.textContent = '✓ desculpas aceitas 💗'; }
+    else { s1.className = 'selo-status'; s1.innerHTML = '<span class="ponto"></span>começa por aqui'; }
+
+    const s2 = $('#status2');
+    const n = diaAtual();
+    if (n < 1) { s2.className = 'selo-status'; s2.textContent = '🔒 começa dia ' + dataDoDia(1); }
+    else if (n > 30) { s2.className = 'selo-status ok'; s2.textContent = 'todas as 30 liberadas 💗'; }
+    else if (lidos().includes(n)) { s2.className = 'selo-status ok'; s2.textContent = `dia ${n} de 30 · lida 💗`; }
+    else { s2.className = 'selo-status'; s2.innerHTML = '<span class="ponto"></span>bilhete novo hoje'; }
+  }
+
+  /* ================= PARTE 1 ================= */
+  const env = $('#env');
+  function abrirEnvelope() {
+    if (env.classList.contains('aberto')) return;
+    env.classList.add('aberto');
+    setTimeout(() => go('c1'), reduz ? 150 : 1350);
+  }
+  env.addEventListener('click', abrirEnvelope);
+  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirEnvelope(); } });
+
+  // botões "Não" que fogem
+  const simBtn = $('#sim'), naoBtn = $('#nao'), nao2Btn = $('#nao2');
+  function fazerFugir(btn, frases, aoTentar) {
+    btn.dataset.original = btn.textContent;
+    let i = 0;
+    function fugir(e) {
+      if (e) e.preventDefault();
+      btn.classList.add('fugindo');
+      btn.textContent = frases[i % frases.length];
+      i++;
+      const largura = Math.max(btn.offsetWidth, 200), altura = btn.offsetHeight || 54;
+      const margem = 14, topo = 80;
+      btn.style.left = margem + Math.random() * Math.max(window.innerWidth - largura - margem * 2, 0) + 'px';
+      btn.style.top = topo + Math.random() * Math.max(window.innerHeight - altura - topo - margem, 0) + 'px';
+      if (aoTentar) aoTentar(i);
+    }
+    btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') fugir(e); });
+    btn.addEventListener('pointerdown', fugir);
+    btn.addEventListener('click', e => { e.preventDefault(); fugir(); });
+  }
+  function resetFuga(btn) {
+    btn.classList.remove('fugindo');
+    btn.style.left = btn.style.top = '';
+    btn.style.display = '';
+    btn.textContent = btn.dataset.original;
+  }
+
+  const dicas = ['', 'eita, fugiu 👀', 'o botão de perdoar tá crescendo, hein...', 'só tem uma resposta certa 😌', 'desiste, Pitayzinha 💗'];
+  fazerFugir(naoBtn, ['tem certeza? 🥺', 'pensa direitinho', 'nem vem 😤', 'aperta o outro!', 'golpe é isso aqui 😂'], n => {
+    simBtn.style.transform = `scale(${Math.min(1 + n * .12, 1.7)})`;
+    $('#dicaPerdao').textContent = dicas[Math.min(n, dicas.length - 1)];
+  });
+  fazerFugir(nao2Btn, ['hihi 😝', 'nunca vai conseguir', 'esse botão é golpe 😂', 'desiste, Pitayzinha', 'o "não" não existe 💗']);
+
+  simBtn.addEventListener('click', () => {
+    store.set('pitaya-perdoou', true);
+    naoBtn.style.display = 'none';
+    explodir(simBtn);
+    setTimeout(() => go('c4'), reduz ? 100 : 750);
+  });
+
+  /* ================= PARTE 2: POTINHO ================= */
+  function diaAtual() {
     const h = new Date();
     const hoje = new Date(h.getFullYear(), h.getMonth(), h.getDate());
-    return Math.round((hoje - INICIO) / 86400000) + 1; // 1 = primeiro dia
+    return Math.round((hoje - INICIO) / 86400000) + 1;
   }
   function dataDoDia(n) {
     const d = new Date(INICIO); d.setDate(d.getDate() + n - 1);
     return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
   }
-  function mostrarDia(n) {
-    document.getElementById('diaLabel').textContent = 'DIA ' + n + ' DE 30 · ' + dataDoDia(n);
-    document.getElementById('msgDia').textContent = MENSAGENS[n - 1];
-    document.querySelectorAll('.bolinha').forEach(b => b.classList.toggle('selecionada', +b.dataset.dia === n));
-    document.getElementById('aviso').textContent = '';
-  }
-  function abrirPotinho() {
-    const hoje = diaDeHoje();
-    const liberados = Math.min(hoje, 30);
-    const grade = document.getElementById('grade');
-    grade.innerHTML = '';
-    for (let n = 1; n <= 30; n++) {
-      const b = document.createElement('button');
-      b.className = 'bolinha';
-      b.dataset.dia = n;
-      if (n <= liberados) {
-        b.classList.add(n === hoje ? 'hoje' : 'aberta');
-        b.textContent = n;
-        b.onclick = () => mostrarDia(n);
-      } else {
-        b.classList.add('trancada');
-        b.textContent = '🔒';
-        b.onclick = () => {
-          b.classList.remove('balanca'); void b.offsetWidth; b.classList.add('balanca');
-          document.getElementById('aviso').textContent = 'calma, Pitayzinha 😌 esse só abre dia ' + dataDoDia(n);
-        };
-      }
-      grade.appendChild(b);
-    }
-    if (liberados >= 1) {
-      mostrarDia(liberados);
-    } else {
-      document.getElementById('diaLabel').textContent = 'COMEÇA DIA ' + dataDoDia(1);
-      document.getElementById('msgDia').textContent = 'Ainda não, curiosa! 😝 A primeira mensagem abre dia ' + dataDoDia(1) + '.';
-    }
-    ir('t6');
+  const lidos = () => store.get('pitaya-lidos', []);
+  function marcarLido(n) {
+    const l = lidos();
+    if (!l.includes(n)) { l.push(n); store.set('pitaya-lidos', l); }
   }
 
-  // link direto pro potinho: .../#potinho
-  if (location.hash === '#potinho') abrirPotinho();
+  let diaSelecionado = 0;
+  const bilhete = $('#bilhete');
+
+  function montarPotinho() {
+    const hoje = diaAtual();
+    const liberados = Math.max(0, Math.min(hoje, 30));
+    const cal = $('#calendario');
+    cal.innerHTML = '';
+    for (let n = 1; n <= 30; n++) {
+      const b = document.createElement('button');
+      b.className = 'dia';
+      b.dataset.dia = n;
+      if (n <= liberados) {
+        b.textContent = n;
+        b.setAttribute('aria-label', 'Dia ' + n);
+        b.addEventListener('click', () => selecionarDia(n));
+      } else {
+        b.classList.add('tranca');
+        b.textContent = '🔒';
+        b.setAttribute('aria-label', 'Dia ' + n + ', abre em ' + dataDoDia(n));
+        b.addEventListener('click', () => {
+          b.classList.remove('treme'); void b.offsetWidth; b.classList.add('treme');
+          toast('calma, Pitayzinha 😌 esse só abre dia ' + dataDoDia(n));
+        });
+      }
+      cal.appendChild(b);
+    }
+
+    if (liberados >= 1) {
+      selecionarDia(liberados);
+    } else {
+      diaSelecionado = 0;
+      bilhete.classList.remove('aberto');
+      $('#bDia').textContent = 'em breve';
+      $('#bLabel').textContent = '';
+      $('#bMsg').textContent = '';
+    }
+    atualizarCalendario();
+    atualizarContagem();
+  }
+
+  function selecionarDia(n) {
+    diaSelecionado = n;
+    const jaLido = lidos().includes(n);
+    // fecha sem animação, troca o conteúdo e, se já foi lido, mostra aberto
+    bilhete.classList.remove('aberto');
+    $('#bDia').textContent = 'Dia ' + n;
+    $('#bLabel').textContent = `DIA ${n} DE 30 · ${dataDoDia(n)}`;
+    $('#bMsg').textContent = MENSAGENS[n - 1];
+    if (jaLido) requestAnimationFrame(() => bilhete.classList.add('aberto'));
+    atualizarCalendario();
+  }
+
+  function abrirBilhete() {
+    if (!diaSelecionado) { toast('o primeiro bilhete abre dia ' + dataDoDia(1) + ' 💌'); return; }
+    if (bilhete.classList.contains('aberto')) return;
+    bilhete.classList.add('aberto');
+    const primeiraVez = !lidos().includes(diaSelecionado);
+    marcarLido(diaSelecionado);
+    atualizarCalendario();
+    if (primeiraVez) setTimeout(() => explodir(bilhete, 16), 450);
+  }
+  bilhete.addEventListener('click', abrirBilhete);
+  bilhete.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrirBilhete(); } });
+
+  function atualizarCalendario() {
+    const hoje = diaAtual(), l = lidos();
+    document.querySelectorAll('.dia').forEach(b => {
+      const n = +b.dataset.dia;
+      if (b.classList.contains('tranca')) return;
+      b.classList.toggle('hoje', n === hoje);
+      b.classList.toggle('lido', l.includes(n));
+      b.classList.toggle('sel', n === diaSelecionado && n !== hoje);
+    });
+    const qtd = l.filter(n => n >= 1 && n <= 30).length;
+    $('#progresso').textContent = `${qtd} de 30 lidas`;
+  }
+
+  function atualizarContagem() {
+    const hoje = diaAtual(), c = $('#contagem');
+    if (hoje < 1) { c.textContent = '💌 o primeiro bilhete abre dia ' + dataDoDia(1); return; }
+    if (hoje >= 30) { c.textContent = 'você chegou ao fim do potinho, mas o carinho continua 💗'; return; }
+    const agora = new Date();
+    const meiaNoite = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + 1);
+    const min = Math.ceil((meiaNoite - agora) / 60000);
+    const h = Math.floor(min / 60), m = min % 60;
+    c.textContent = `⏳ próximo bilhete em ${h ? h + 'h ' : ''}${m}min`;
+  }
+  setInterval(() => { if ($('#potinho').classList.contains('ativa')) atualizarContagem(); }, 30000);
+
+  /* ================= FUNDO ================= */
+  if (!reduz) {
+    const itens = ['💗', '🌿', '💕', '🐉', '✨'];
+    for (let k = 0; k < 12; k++) {
+      const f = document.createElement('div');
+      f.className = 'flutuante';
+      f.textContent = itens[k % itens.length];
+      f.style.left = Math.random() * 100 + 'vw';
+      f.style.fontSize = 14 + Math.random() * 14 + 'px';
+      f.style.animationDuration = 12 + Math.random() * 10 + 's';
+      f.style.animationDelay = -Math.random() * 20 + 's';
+      document.body.appendChild(f);
+    }
+  }
+
+  /* ================= INÍCIO ================= */
+  go(location.hash === '#potinho' ? 'potinho' : 'home');
 </script>
 </body>
 </html>
