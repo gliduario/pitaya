@@ -372,6 +372,71 @@
   .momento.futuro .momento-ponto { border-style: dashed; border-color: #D9BAC7; animation: pulsar 1.6s ease-in-out infinite; }
   .momento.futuro .momento-titulo { font-family: "Caveat", cursive; font-size: 28px; font-weight: 700; color: var(--magenta-esc); }
   .lt-fim { text-align: center; font-family: "Caveat", cursive; font-size: 24px; color: var(--magenta-esc); margin-top: 8px; }
+
+  /* ---------- NOSSO LIVRO ---------- */
+  .eu-chip { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--tinta-suave); margin: -8px 0 18px; }
+  .eu-chip b { color: var(--tinta); }
+  .eu-chip button { color: var(--magenta-esc); text-decoration: underline; font-weight: 700; font-size: 13px; padding: 4px; }
+  .quem { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 22px; }
+  .quem button { background: var(--creme); border-radius: 20px; padding: 22px 10px; font-weight: 800; font-size: 17px; border: 2.5px solid transparent; transition: transform .2s var(--mola); }
+  .quem button span { display: block; font-size: 40px; margin-bottom: 8px; }
+  .quem button:active { transform: scale(.96); }
+  .quem .q-pitaya { background: var(--magenta-claro); color: var(--magenta-esc); }
+  .quem .q-gab { background: var(--verde-claro); color: var(--verde-esc); }
+
+  .tema { background: linear-gradient(135deg, var(--magenta-claro), var(--verde-claro)); border-radius: 20px; padding: 16px 18px; margin-bottom: 14px; }
+  .tema-label { font-size: 11.5px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: var(--tinta-suave); }
+  .tema-txt { font-family: "Caveat", cursive; font-size: 27px; line-height: 1.2; color: var(--magenta-esc); margin: 4px 0 10px; }
+  .tema-acoes { display: flex; gap: 8px; }
+  .tema-acoes button { background: var(--papel); border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 800; color: var(--tinta); }
+
+  .escrever { background: var(--papel); border-radius: var(--raio); box-shadow: var(--sombra); padding: 16px; margin-bottom: 26px; }
+  .escrever input, .escrever textarea {
+    width: 100%; font: inherit; color: var(--tinta); border: 2px solid var(--cinza); border-radius: 14px;
+    padding: 12px 14px; background: var(--creme); outline: none; transition: border-color .2s;
+  }
+  .escrever input { font-weight: 800; font-size: 16px; margin-bottom: 10px; }
+  .escrever textarea { min-height: 130px; resize: vertical; font-size: 16px; line-height: 1.6; }
+  .escrever input:focus, .escrever textarea:focus { border-color: var(--magenta); background: #fff; }
+  .escrever .rodape-esc { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; gap: 10px; }
+  .escrever .contador-car { font-size: 12px; font-weight: 700; color: var(--tinta-suave); }
+  .escrever .btn { min-height: 48px; padding: 10px 20px; font-size: 15px; }
+  .btn[disabled] { opacity: .5; pointer-events: none; }
+
+  .feed-titulo { display: flex; justify-content: space-between; align-items: baseline; margin: 0 4px 12px; }
+  .feed-titulo b { font-size: 16px; font-weight: 800; }
+  .feed-titulo span { font-size: 13px; font-weight: 700; color: var(--tinta-suave); }
+  .pagina {
+    background: var(--papel); border-radius: 22px; box-shadow: var(--sombra); padding: 18px 18px 14px; margin-bottom: 14px;
+    border-top: 5px solid var(--magenta); animation: entrar .5s var(--suave);
+  }
+  .pagina.gab { border-top-color: var(--verde); }
+  .pagina.nova { box-shadow: var(--sombra), 0 0 0 3px var(--magenta-claro); }
+  .pagina-topo { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .autor { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--magenta-claro); color: var(--magenta-esc); }
+  .pagina.gab .autor { background: var(--verde-claro); color: var(--verde-esc); }
+  .pagina-data { font-size: 12px; font-weight: 700; color: var(--tinta-suave); flex: 1; }
+  .selo-nova { font-size: 11px; font-weight: 800; color: #fff; background: var(--magenta); padding: 3px 8px; border-radius: 999px; }
+  .pagina h3 { font-family: "Caveat", cursive; font-size: 28px; line-height: 1.15; color: var(--tinta); margin-bottom: 4px; }
+  .pagina-texto { font-size: 16px; line-height: 1.65; white-space: pre-wrap; word-wrap: break-word; }
+  .reacoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+  .reacoes button { font-size: 18px; width: 38px; height: 38px; border-radius: 12px; background: var(--creme); transition: transform .2s var(--mola); }
+  .reacoes button:active { transform: scale(.85); }
+  .reacoes button.minha { background: var(--magenta-claro); box-shadow: inset 0 0 0 2px var(--magenta); }
+  .reacao-outro { font-size: 13px; font-weight: 700; color: var(--tinta-suave); margin-left: 4px; }
+  .respostas { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .resposta { background: var(--creme); border-radius: 14px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+  .resposta b { font-size: 12px; font-weight: 800; color: var(--magenta-esc); display: block; margin-bottom: 2px; }
+  .resposta.gab b { color: var(--verde-esc); }
+  .responder { display: flex; gap: 8px; margin-top: 10px; }
+  .responder input { flex: 1; min-width: 0; font: inherit; font-size: 15px; border: 2px solid var(--cinza); border-radius: 999px; padding: 9px 14px; outline: none; background: var(--creme); color: var(--tinta); }
+  .responder input:focus { border-color: var(--magenta); background: #fff; }
+  .responder button { background: var(--magenta); color: #fff; border-radius: 999px; padding: 0 16px; font-weight: 800; font-size: 14px; }
+  .pagina-pe { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .pagina-pe button { font-size: 12.5px; font-weight: 700; color: var(--tinta-suave); padding: 4px 6px; }
+  .pagina-pe button.confirmar { color: #C62828; }
+  .vazio { text-align: center; padding: 30px 16px; color: var(--tinta-suave); font-weight: 600; }
+  .vazio .mao { font-size: 28px; color: var(--magenta-esc); display: block; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -474,6 +539,17 @@
           <span class="opcao-titulo">Nossa linha do tempo</span>
           <span class="opcao-desc">a nossa história até agora (que ainda é bem curtinha kkkk)</span>
           <span class="selo-status ok" id="status4"></span>
+        </span>
+        <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+
+      <button class="opcao" data-go="livro">
+        <span class="ico">✍️</span>
+        <span class="opcao-txt">
+          <span class="opcao-num">parte 5</span>
+          <span class="opcao-titulo">Nosso livro</span>
+          <span class="opcao-desc">escrito a quatro mãos: você escreve, eu leio, eu escrevo, você lê</span>
+          <span class="selo-status" id="status5"></span>
         </span>
         <svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -621,6 +697,16 @@
     <p class="lt-fim">continua... 💗</p>
   </section>
 
+  <!-- ================= PARTE 5: NOSSO LIVRO ================= -->
+  <section class="tela" id="livro">
+    <div class="pote-topo stagger">
+      <div class="emoji-topo">✍️📖</div>
+      <h1 class="mao" style="font-size:44px">Nosso livro</h1>
+      <p>Escrito a quatro mãos, por Pitaya &amp; Gab. Tudo que um escreve aparece na hora pro outro.</p>
+    </div>
+    <div id="livroCorpo"></div>
+  </section>
+
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -700,7 +786,7 @@
     const home = id === 'home';
     $('#topbar').hidden = home;
     $('#main').classList.toggle('no-home', home);
-    $('#topTitulo').textContent = { potinho: 'Um carinho por dia', jogo: 'Pitaya ou golpe?', linha: 'Nossa linha do tempo' }[id] || 'A cartinha';
+    $('#topTitulo').textContent = { potinho: 'Um carinho por dia', jogo: 'Pitaya ou golpe?', linha: 'Nossa linha do tempo', livro: 'Nosso livro' }[id] || 'A cartinha';
 
     const idx = FLUXO_CARTA.indexOf(id);
     $('#passos').innerHTML = idx >= 0
@@ -721,6 +807,7 @@
     if (id === 'potinho') montarPotinho();
     if (id === 'jogo') iniciarJogo();
     if (id === 'linha') montarLinha();
+    if (id === 'livro') abrirLivro();
     window.scrollTo(0, 0);
   }
   document.addEventListener('click', e => {
@@ -741,6 +828,7 @@
     else { s1.className = 'selo-status'; s1.innerHTML = '<span class="ponto"></span>começa por aqui'; }
 
     $('#status4').textContent = `${MOMENTOS.length} momentos até agora`;
+    atualizarStatusLivro();
     const s3 = $('#status3');
     const melhor = store.get('pitaya-jogo', null);
     if (melhor === null) { s3.className = 'selo-status'; s3.innerHTML = '<span class="ponto"></span>será que você passa?'; }
@@ -1120,8 +1208,210 @@
     itens.forEach((el, i) => { el.style.transitionDelay = Math.min(i * 120, 480) + 'ms'; observador.observe(el); });
   }
 
+  /* ================= NOSSO LIVRO (Supabase) ================= */
+  // URL e chave pública (anon) do projeto. Podem ficar públicas: a tabela só é acessada
+  // por funções que exigem o código secreto do livro.
+  const SUPABASE_URL = 'https://kfyjtpkmvjuoqwbiaudm.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_YtIMIuYFvKsY_xnPc6vj5A_-Golq0zd';
+  const NOMES = { pitaya: 'Pitaya 🐉', gab: 'Gab 🌿' };
+  const EMOJIS = ['💗', '😂', '🥹', '😳', '🚨'];
+  const TEMAS = [
+    'O que você pensou de mim na primeira conversa?',
+    'Três coisas em comum que assustaram',
+    'Uma coisa que você nunca contou pra ninguém',
+    'O que te fez sorrir hoje?',
+    'Uma música que tem a sua cara hoje',
+    'Uma mania estranha sua',
+    'Um lugar que você quer muito conhecer',
+    'Sua comida favorita e por que ela é superior',
+    'Seu dia, de 0 a 10, e por quê',
+    'Uma lembrança boa de infância',
+    'O que você faria com um dia inteiro livre?',
+    'Algo que você quer que eu saiba sobre você',
+    'Golpe ou pitaya: defenda-se 😂',
+    'Um sonho que você ainda vai realizar',
+    'Quem você quer ser daqui a um ano?',
+    'Uma coisa pequena que te deixa feliz'
+  ];
+
+  // link secreto: .../#livro=CODIGO (o código fica salvo no aparelho depois da 1ª vez)
+  (function lerCodigo() {
+    const m = location.hash.match(/livro=([A-Za-z0-9]{24,64})/);
+    if (m) { store.set('pitaya-livro-codigo', m[1]); history.replaceState(null, '', location.pathname + location.search + '#livro'); }
+  })();
+  const CODIGO = store.get('pitaya-livro-codigo', null);
+  const livroConfigurado = SUPABASE_URL.startsWith('https://') && SUPABASE_KEY !== 'COLOCAR';
+
+  let paginas = [], carregou = false, erroLivro = null, temaIdx = null;
+  const eu = () => store.get('pitaya-eu', null);
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const visto = () => store.get('pitaya-livro-visto', 0);
+
+  let sb = null, canal = null;
+  async function conectarLivro() {
+    if (sb || !CODIGO || !livroConfigurado) return;
+    try {
+      const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      sb = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false } });
+      // tempo real: quando alguém mexe no livro, avisa o outro por um canal com o código secreto
+      canal = sb.channel('livro-' + CODIGO, { config: { broadcast: { self: false } } });
+      canal.on('broadcast', { event: 'mudou' }, () => carregarPaginas()).subscribe();
+      await carregarPaginas();
+      setInterval(() => { if (!document.hidden) carregarPaginas(); }, 20000);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) carregarPaginas(); });
+    } catch (e) { erroLivro = e; carregou = true; if ($('#livro').classList.contains('ativa')) renderLivro(); }
+  }
+  async function carregarPaginas() {
+    const { data, error } = await sb.rpc('listar_paginas', { p_livro: CODIGO });
+    carregou = true;
+    if (error) { erroLivro = error; if ($('#livro').classList.contains('ativa')) renderLivro(); return; }
+    erroLivro = null;
+    paginas = data || [];
+    if ($('#livro').classList.contains('ativa')) renderFeed();
+    atualizarStatusLivro();
+  }
+  function avisarMudanca() {
+    if (canal) canal.send({ type: 'broadcast', event: 'mudou', payload: {} });
+    carregarPaginas();
+  }
+  async function chamar(fn, args, erroMsg) {
+    const { error } = await sb.rpc(fn, { p_livro: CODIGO, ...args });
+    if (error) { toast(erroMsg); return false; }
+    avisarMudanca(); return true;
+  }
+
+  const ms = p => p.criado_em ? new Date(p.criado_em).getTime() : Date.now();
+  const novas = () => eu() ? paginas.filter(p => p.autor !== eu() && ms(p) > visto()) : [];
+
+  function atualizarStatusLivro() {
+    const s5 = $('#status5'); if (!s5) return;
+    if (!CODIGO) { s5.className = 'selo-status'; s5.textContent = '🔐 abre só pelo link secreto'; return; }
+    if (!livroConfigurado) { s5.className = 'selo-status'; s5.textContent = '🛠️ em construção'; return; }
+    const n = novas().length;
+    if (n) { s5.className = 'selo-status'; s5.innerHTML = `<span class="ponto"></span>${n} página${n > 1 ? 's' : ''} nova${n > 1 ? 's' : ''}!`; }
+    else { s5.className = 'selo-status ok'; s5.textContent = paginas.length ? `${paginas.length} página${paginas.length > 1 ? 's' : ''} escritas` : 'página em branco ✨'; }
+  }
+
+  function abrirLivro() { renderLivro(); }
+
+  function renderLivro() {
+    const c = $('#livroCorpo');
+    if (!CODIGO) { c.innerHTML = `<div class="papel centro"><div class="emoji-topo">🔐</div><h1 class="mao">Livro secreto</h1><p style="margin-top:10px">Esse livro só abre pelo link secreto. Pede pro Gab (ou pra Pitaya) te mandar 😌</p></div>`; return; }
+    if (!livroConfigurado) { c.innerHTML = `<div class="papel centro"><div class="emoji-topo">🛠️</div><h1 class="mao">Quase pronto</h1><p style="margin-top:10px">O livro ainda está sendo montado. Volta daqui a pouquinho!</p></div>`; return; }
+    if (!eu()) {
+      c.innerHTML = `<div class="papel centro"><h1 class="mao">Quem tá escrevendo?</h1><p style="margin-top:8px">Escolhe uma vez e o livro lembra de você nesse aparelho.</p>
+        <div class="quem"><button class="q-pitaya" data-eu="pitaya"><span>🐉</span>sou a Pitaya</button><button class="q-gab" data-eu="gab"><span>🌿</span>sou o Gab</button></div></div>`;
+      c.querySelectorAll('[data-eu]').forEach(b => b.onclick = () => { store.set('pitaya-eu', b.dataset.eu); renderLivro(); });
+      return;
+    }
+    if (temaIdx === null) temaIdx = Math.abs(diaAtual()) % TEMAS.length;
+    const rascunho = store.get('pitaya-rascunho', { t: '', x: '' });
+    c.innerHTML = `
+      <div class="eu-chip">escrevendo como <b>${NOMES[eu()]}</b> <button id="trocarEu">não é você?</button></div>
+      <div class="tema">
+        <div class="tema-label">tema sugerido</div>
+        <div class="tema-txt" id="temaTxt">${esc(TEMAS[temaIdx])}</div>
+        <div class="tema-acoes"><button id="usarTema">✍️ usar esse</button><button id="outroTema">🎲 outro</button></div>
+      </div>
+      <div class="escrever">
+        <input id="escTitulo" maxlength="120" placeholder="título da página (opcional)" value="${esc(rascunho.t)}">
+        <textarea id="escTexto" maxlength="10000" placeholder="escreve aqui... 💭">${esc(rascunho.x)}</textarea>
+        <div class="rodape-esc"><span class="contador-car" id="escInfo">o rascunho salva sozinho</span><button class="btn btn-pri" id="escEnviar">colocar no livro 📖</button></div>
+      </div>
+      <div class="feed-titulo"><b>Páginas</b><span id="feedInfo"></span></div>
+      <div id="feed"><div class="vazio">abrindo o livro... 📖</div></div>`;
+
+    $('#trocarEu').onclick = () => { store.set('pitaya-eu', null); renderLivro(); };
+    $('#outroTema').onclick = () => { temaIdx = (temaIdx + 1) % TEMAS.length; $('#temaTxt').textContent = TEMAS[temaIdx]; };
+    $('#usarTema').onclick = () => { $('#escTitulo').value = TEMAS[temaIdx]; salvarRascunho(); $('#escTexto').focus(); };
+    $('#escTitulo').oninput = salvarRascunho;
+    $('#escTexto').oninput = salvarRascunho;
+    $('#escEnviar').onclick = enviarPagina;
+    if (erroLivro) { $('#feed').innerHTML = `<div class="vazio"><span class="mao">ops 😵</span>não consegui abrir o livro agora. confere a internet e tenta de novo.</div>`; return; }
+    conectarLivro();
+    if (carregou) renderFeed();
+  }
+
+  function salvarRascunho() { store.set('pitaya-rascunho', { t: $('#escTitulo').value, x: $('#escTexto').value }); }
+
+  async function enviarPagina() {
+    const texto = $('#escTexto').value.trim(), titulo = $('#escTitulo').value.trim();
+    if (!texto) { toast('escreve alguma coisinha primeiro ✍️'); $('#escTexto').focus(); return; }
+    if (!sb) { toast('o livro ainda tá abrindo, tenta de novo em 1 segundo'); return; }
+    const btn = $('#escEnviar'); btn.disabled = true; btn.textContent = 'guardando...';
+    const ok = await chamar('criar_pagina', { p_autor: eu(), p_titulo: titulo.slice(0, 120), p_texto: texto.slice(0, 10000) }, 'não deu pra salvar 😵 tenta de novo');
+    if (ok) {
+      store.set('pitaya-rascunho', { t: '', x: '' });
+      $('#escTitulo').value = ''; $('#escTexto').value = '';
+      toast('página guardada no livro 💗');
+      explodir(btn, 14);
+    }
+    btn.disabled = false; btn.textContent = 'colocar no livro 📖';
+  }
+
+  function quando(p) {
+    const d = new Date(ms(p));
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' · ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function renderFeed() {
+    const f = $('#feed'); if (!f) return;
+    const v = visto();
+    $('#feedInfo').textContent = paginas.length ? `${paginas.length} no total` : '';
+    if (!paginas.length) { f.innerHTML = `<div class="vazio"><span class="mao">página em branco ✨</span>ninguém escreveu ainda. que tal ser a primeira página?</div>`; return; }
+    // não re-renderiza se a pessoa estiver digitando uma resposta
+    const ativo = document.activeElement;
+    if (ativo && ativo.classList.contains('resp-input') && ativo.value) return;
+    const outro = eu() === 'pitaya' ? 'gab' : 'pitaya';
+    f.innerHTML = paginas.map(p => {
+      const nova = p.autor !== eu() && ms(p) > v;
+      const minha = (p.reacoes || {})[eu()];
+      const dele = (p.reacoes || {})[outro];
+      return `
+      <article class="pagina ${p.autor === 'gab' ? 'gab' : ''} ${nova ? 'nova' : ''}" data-id="${p.id}">
+        <div class="pagina-topo"><span class="autor">${NOMES[p.autor] || 'alguém'}</span><span class="pagina-data">${quando(p)}</span>${nova ? '<span class="selo-nova">nova</span>' : ''}</div>
+        ${p.titulo ? `<h3>${esc(p.titulo)}</h3>` : ''}
+        <div class="pagina-texto">${esc(p.texto)}</div>
+        <div class="reacoes">
+          ${EMOJIS.map(e => `<button data-reagir="${e}" class="${minha === e ? 'minha' : ''}" aria-label="reagir ${e}">${e}</button>`).join('')}
+          ${dele ? `<span class="reacao-outro">${NOMES[outro].split(' ')[0]} reagiu ${dele}</span>` : ''}
+        </div>
+        ${(p.respostas || []).length ? `<div class="respostas">${p.respostas.map(r => `<div class="resposta ${r.autor === 'gab' ? 'gab' : ''}"><b>${NOMES[r.autor] || ''}</b>${esc(r.texto)}</div>`).join('')}</div>` : ''}
+        <div class="responder"><input class="resp-input" maxlength="1000" placeholder="responder..."><button data-responder>enviar</button></div>
+        ${p.autor === eu() ? `<div class="pagina-pe"><button data-apagar>apagar página</button></div>` : ''}
+      </article>`;
+    }).join('');
+
+    f.querySelectorAll('.pagina').forEach(el => {
+      const id = el.dataset.id;
+      el.querySelectorAll('[data-reagir]').forEach(b => b.onclick = () => {
+        const p = paginas.find(x => x.id === id);
+        const atual = (p.reacoes || {})[eu()];
+        chamar('reagir', { p_id: id, p_autor: eu(), p_emoji: atual === b.dataset.reagir ? null : b.dataset.reagir }, 'não deu pra reagir 😵');
+      });
+      const inp = el.querySelector('.resp-input');
+      const responder = () => {
+        const t = inp.value.trim(); if (!t) return;
+        inp.value = '';
+        chamar('responder', { p_id: id, p_autor: eu(), p_texto: t.slice(0, 1000) }, 'não deu pra responder 😵');
+      };
+      el.querySelector('[data-responder]').onclick = responder;
+      inp.onkeydown = e => { if (e.key === 'Enter') responder(); };
+      const ap = el.querySelector('[data-apagar]');
+      if (ap) ap.onclick = () => {
+        if (!ap.classList.contains('confirmar')) { ap.classList.add('confirmar'); ap.textContent = 'toca de novo pra apagar mesmo'; setTimeout(() => { ap.classList.remove('confirmar'); ap.textContent = 'apagar página'; }, 3000); return; }
+        chamar('apagar_pagina', { p_id: id, p_autor: eu() }, 'não deu pra apagar 😵').then(ok => ok && toast('página apagada'));
+      };
+    });
+    // marca como visto depois de um tempinho na tela
+    clearTimeout(window._vistoT);
+    window._vistoT = setTimeout(() => { if ($('#livro').classList.contains('ativa') && paginas.length) store.set('pitaya-livro-visto', Math.max(...paginas.map(ms))); atualizarStatusLivro(); }, 2500);
+  }
+
+  if (CODIGO && livroConfigurado) conectarLivro();
+
   /* ================= INÍCIO ================= */
-  go(location.hash === '#potinho' ? 'potinho' : 'home');
+  go(location.hash === '#potinho' ? 'potinho' : location.hash.startsWith('#livro') ? 'livro' : 'home');
 </script>
 </body>
 </html>
