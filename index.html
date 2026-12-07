@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desculpa, Pitaya 💗</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #ff4f9a 0%, #ff8cc6 45%, #fff0f7 100%);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: #4a1030; padding: 24px; overflow: hidden;
+  }
+  .card {
+    background: #fff; border-radius: 28px; padding: 40px 32px;
+    max-width: 440px; width: 100%; text-align: center;
+    box-shadow: 0 20px 60px rgba(120, 0, 60, .25);
+    position: relative; z-index: 1;
+  }
+  .emoji { font-size: 72px; line-height: 1; margin-bottom: 12px; }
+  h1 { font-size: 30px; color: #e0247a; margin-bottom: 16px; }
+  p { font-size: 17px; line-height: 1.6; margin-bottom: 14px; }
+  .pergunta { font-weight: 700; font-size: 20px; margin-top: 24px; }
+  .botoes { display: flex; gap: 14px; justify-content: center; margin-top: 18px; min-height: 52px; }
+  button {
+    border: none; border-radius: 999px; padding: 14px 30px;
+    font-size: 17px; font-weight: 700; cursor: pointer;
+    transition: transform .15s;
+  }
+  #sim { background: #e0247a; color: #fff; }
+  #sim:hover { transform: scale(1.08); }
+  #nao { background: #f3d6e4; color: #7a2a50; position: relative; }
+  #final { display: none; }
+  #final .emoji { font-size: 90px; }
+  .pitaya {
+    position: fixed; font-size: 28px; opacity: .55;
+    animation: cair linear infinite; z-index: 0; pointer-events: none;
+  }
+  @keyframes cair {
+    from { transform: translateY(-10vh) rotate(0deg); }
+    to   { transform: translateY(110vh) rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="pedido">
+  <div class="emoji">🥺</div>
+  <h1>Desculpa, Pitaya</h1>
+  <p>Eu sei que pisei na bola, e não tô aqui pra inventar desculpa — tô aqui pra pedir uma.</p>
+  <p>Você é importante demais pra mim pra eu deixar isso passar em branco. Prometo prestar mais atenção e fazer melhor.</p>
+  <p class="pergunta">Me perdoa?</p>
+  <div class="botoes">
+    <button id="sim">Sim 💗</button>
+    <button id="nao">Não</button>
+  </div>
+</div>
+
+<div class="card" id="final">
+  <div class="emoji">🐉💗</div>
+  <h1>Ebaaa!</h1>
+  <p>Obrigado por me perdoar, Pitaya. Te devo um açaí (ou uma pitaya, né kkkk).</p>
+</div>
+
+<script>
+  const nao = document.getElementById('nao');
+  const frases = ['Tem certeza?', 'Pensa bem...', 'Poxa 🥲', 'Última chance!', 'Não vale!'];
+  let i = 0;
+  function fugir() {
+    nao.textContent = frases[i++ % frases.length];
+    nao.style.position = 'fixed';
+    nao.style.left = Math.random() * (window.innerWidth - 160) + 'px';
+    nao.style.top = Math.random() * (window.innerHeight - 60) + 'px';
+    nao.style.zIndex = 2;
+  }
+  nao.addEventListener('mouseenter', fugir);
+  nao.addEventListener('click', fugir);
+  nao.addEventListener('touchstart', e => { e.preventDefault(); fugir(); });
+
+  document.getElementById('sim').addEventListener('click', () => {
+    document.getElementById('pedido').style.display = 'none';
+    nao.style.display = 'none';
+    document.getElementById('final').style.display = 'block';
+  });
+
+  for (let k = 0; k < 14; k++) {
+    const s = document.createElement('div');
+    s.className = 'pitaya';
+    s.textContent = ['🐉', '💗', '🌸'][k % 3];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = 6 + Math.random() * 8 + 's';
+    s.style.animationDelay = -Math.random() * 10 + 's';
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
