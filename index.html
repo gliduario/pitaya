@@ -3,97 +3,452 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Desculpa, Pitaya 💗</title>
+<title>Pra Pitayzinha 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --rosa: #d81b7f;
+    --rosa-escuro: #a3105c;
+    --rosinha: #fde3f0;
+    --verde: #5fae3f;
+    --verde-escuro: #2f7a2c;
+    --verdinho: #e4f3d8;
+    --creme: #fffdf9;
+    --texto: #3d1530;
+  }
   body {
     min-height: 100vh;
     display: flex; align-items: center; justify-content: center;
-    background: linear-gradient(160deg, #ff4f9a 0%, #ff8cc6 45%, #fff0f7 100%);
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    color: #4a1030; padding: 24px; overflow: hidden;
+    background:
+      radial-gradient(circle at 15% 15%, #ffc7e2 0%, transparent 42%),
+      radial-gradient(circle at 85% 85%, #d6efc4 0%, transparent 45%),
+      radial-gradient(rgba(61, 21, 48, .07) 1.6px, transparent 2px) 0 0 / 34px 34px,
+      #fff6fa;
+    font-family: "Quicksand", system-ui, sans-serif;
+    color: var(--texto);
+    padding: 20px;
+    overflow-x: hidden;
   }
-  .card {
-    background: #fff; border-radius: 28px; padding: 40px 32px;
-    max-width: 440px; width: 100%; text-align: center;
-    box-shadow: 0 20px 60px rgba(120, 0, 60, .25);
-    position: relative; z-index: 1;
+
+  /* corações flutuando no fundo */
+  .flutuante {
+    position: fixed; bottom: -40px; pointer-events: none; z-index: 0;
+    animation: subir linear infinite; opacity: .7;
   }
-  .emoji { font-size: 72px; line-height: 1; margin-bottom: 12px; }
-  h1 { font-size: 30px; color: #e0247a; margin-bottom: 16px; }
-  p { font-size: 17px; line-height: 1.6; margin-bottom: 14px; }
-  .pergunta { font-weight: 700; font-size: 20px; margin-top: 24px; }
-  .botoes { display: flex; gap: 14px; justify-content: center; margin-top: 18px; min-height: 52px; }
+  @keyframes subir {
+    0%   { transform: translateY(0) translateX(0) scale(.8); opacity: 0; }
+    10%  { opacity: .7; }
+    50%  { transform: translateY(-55vh) translateX(20px) scale(1); }
+    100% { transform: translateY(-115vh) translateX(-15px) scale(.9); opacity: 0; }
+  }
+
+  .tela { display: none; position: relative; z-index: 1; width: 100%; max-width: 420px; }
+  .tela.ativa { display: block; animation: aparecer .6s ease; }
+  @keyframes aparecer {
+    from { opacity: 0; transform: translateY(16px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* envelope */
+  .envelope-wrap { text-align: center; cursor: pointer; }
+  .envelope {
+    width: 260px; height: 170px; margin: 0 auto 22px;
+    background: var(--rosa); border-radius: 14px; position: relative;
+    box-shadow: 0 18px 40px rgba(163, 16, 92, .32);
+    animation: balancar 2.4s ease-in-out infinite;
+  }
+  .envelope::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 49.5%, #e84797 50%) left / 50% 100% no-repeat,
+                linear-gradient(225deg, transparent 49.5%, #e84797 50%) right / 50% 100% no-repeat;
+    border-radius: 14px;
+  }
+  .envelope::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 100px;
+    background: var(--verde);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 14px 14px 0 0;
+  }
+  .selo {
+    position: absolute; left: 50%; top: 72px; transform: translateX(-50%);
+    font-size: 40px; z-index: 2;
+  }
+  @keyframes balancar {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg) translateY(-4px); }
+  }
+  .dica { font-family: "Caveat", cursive; font-size: 28px; color: var(--rosa-escuro); }
+  .dica small { display: block; font-family: "Quicksand", sans-serif; font-size: 14px; opacity: .7; margin-top: 4px; }
+
+  /* cartinha */
+  .carta {
+    background: var(--creme);
+    border-radius: 22px;
+    padding: 34px 28px 28px;
+    box-shadow: 0 18px 50px rgba(120, 20, 70, .16), 0 0 0 6px var(--rosa);
+    position: relative;
+    background-image: radial-gradient(rgba(40, 25, 35, .09) 1.5px, transparent 2px);
+    background-size: 28px 28px;
+  }
+  .carta::before {
+    content: ""; position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+    width: 90px; height: 24px; background: rgba(95, 174, 63, .6); border-radius: 3px;
+  }
+  .carta h1 {
+    font-family: "Caveat", cursive; font-weight: 700;
+    font-size: 40px; color: var(--rosa-escuro); line-height: 1.1; margin-bottom: 14px; text-align: center;
+  }
+  .carta p { font-size: 17px; line-height: 1.75; margin-bottom: 12px; }
+  .carta .grande { font-family: "Caveat", cursive; font-size: 30px; line-height: 1.3; color: var(--rosa-escuro); }
+  .riso {
+    display: inline-block; font-weight: 700; color: var(--rosa);
+    animation: tremer .5s ease-in-out infinite;
+  }
+  @keyframes tremer {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg) scale(1.04); }
+  }
+  .carimbo {
+    display: inline-block; margin: 6px 0 14px;
+    border: 2.5px dashed var(--verde); color: var(--verde-escuro);
+    padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    transform: rotate(-4deg); background: #fff;
+  }
+  .emoji-topo { text-align: center; font-size: 54px; margin-bottom: 6px; }
+  .assinatura { font-family: "Caveat", cursive; font-size: 26px; text-align: right; color: var(--rosa-escuro); margin-top: 8px; }
+
+  .botoes { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; min-height: 52px; }
   button {
-    border: none; border-radius: 999px; padding: 14px 30px;
-    font-size: 17px; font-weight: 700; cursor: pointer;
-    transition: transform .15s;
+    font-family: "Quicksand", sans-serif;
+    border: none; border-radius: 999px; padding: 13px 26px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
   }
-  #sim { background: #e0247a; color: #fff; }
-  #sim:hover { transform: scale(1.08); }
-  #nao { background: #f3d6e4; color: #7a2a50; position: relative; }
-  #final { display: none; }
-  #final .emoji { font-size: 90px; }
-  .pitaya {
-    position: fixed; font-size: 28px; opacity: .55;
-    animation: cair linear infinite; z-index: 0; pointer-events: none;
+  .btn-rosa { background: var(--rosa); color: #fff; box-shadow: 0 6px 16px rgba(216, 27, 127, .35); }
+  .btn-rosa:hover { transform: translateY(-2px) scale(1.04); }
+  .btn-claro { background: var(--verdinho); color: var(--verde-escuro); }
+  #nao, #nao2 { transition: left .2s, top .2s; }
+  #nao { animation: provocar 1.6s ease-in-out infinite; }
+  @keyframes provocar {
+    0%, 70%, 100% { transform: none; }
+    75% { transform: rotate(-8deg) translateX(-3px); }
+    85% { transform: rotate(8deg) translateX(3px); }
   }
-  @keyframes cair {
-    from { transform: translateY(-10vh) rotate(0deg); }
-    to   { transform: translateY(110vh) rotate(360deg); }
+  .ps { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--verdinho); }
+
+  .explosao { position: fixed; pointer-events: none; z-index: 5; font-size: 26px; animation: voar 1.4s ease-out forwards; }
+  @keyframes voar {
+    to { transform: translate(var(--dx), var(--dy)) scale(.4) rotate(var(--rot)); opacity: 0; }
+  }
+
+  /* potinho de 30 dias */
+  .dia-label { text-align: center; font-weight: 700; color: var(--verde-escuro); font-size: 14px; letter-spacing: .5px; margin-bottom: 10px; }
+  .msg-dia {
+    font-family: "Caveat", cursive; font-size: 27px; line-height: 1.35; color: var(--texto);
+    background: #fff; border-radius: 16px; padding: 18px 18px; margin: 6px 0 18px;
+    border: 2px solid var(--rosinha); min-height: 120px;
+  }
+  .grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .bolinha {
+    aspect-ratio: 1; border-radius: 50%; border: none; padding: 0;
+    font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: transform .15s;
+  }
+  .bolinha.aberta { background: var(--rosinha); color: var(--rosa-escuro); }
+  .bolinha.hoje { background: var(--rosa); color: #fff; box-shadow: 0 0 0 3px var(--verde); }
+  .bolinha.selecionada { outline: 3px solid var(--verde-escuro); outline-offset: 2px; }
+  .bolinha.trancada { background: #f1ece9; color: #b8a9a3; font-size: 14px; }
+  .bolinha:hover { transform: scale(1.1); }
+  .bolinha.balanca { animation: tremer .3s ease-in-out 2; }
+  .aviso { text-align: center; font-size: 14px; min-height: 22px; margin-top: 12px; color: var(--rosa-escuro); font-weight: 600; }
+  .link-leve { background: none; color: var(--rosa-escuro); text-decoration: underline; padding: 6px; font-size: 14px; box-shadow: none; }
+
+  /* menuzinho */
+  .menu-titulo { font-family: "Caveat", cursive; font-weight: 700; font-size: 46px; color: var(--rosa-escuro); text-align: center; line-height: 1.05; }
+  .menu-sub { text-align: center; margin: 6px 0 22px; font-size: 15px; }
+  .opcao {
+    width: 100%; display: flex; align-items: center; gap: 14px; text-align: left;
+    background: #fff; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px;
+    border: 2px solid var(--rosinha); box-shadow: 0 6px 16px rgba(120, 20, 70, .08);
+    color: var(--texto);
+  }
+  .opcao:hover { transform: translateY(-2px); border-color: var(--rosa); }
+  .opcao .ico { font-size: 34px; flex-shrink: 0; }
+  .opcao b { display: block; font-size: 17px; color: var(--rosa-escuro); }
+  .opcao span.desc { font-weight: 500; font-size: 13.5px; opacity: .8; }
+  #btnMenu {
+    position: fixed; top: 14px; left: 14px; z-index: 6; display: none;
+    background: #fff; color: var(--rosa-escuro); padding: 9px 15px; font-size: 14px;
+    border: 2px solid var(--rosinha); box-shadow: 0 4px 12px rgba(120, 20, 70, .12);
   }
 </style>
 </head>
 <body>
 
-<div class="card" id="pedido">
-  <div class="emoji">🥺</div>
-  <h1>Desculpa, Pitaya</h1>
-  <p>Eu sei que pisei na bola, e não tô aqui pra inventar desculpa — tô aqui pra pedir uma.</p>
-  <p>Você é importante demais pra mim pra eu deixar isso passar em branco. Prometo prestar mais atenção e fazer melhor.</p>
-  <p class="pergunta">Me perdoa?</p>
-  <div class="botoes">
-    <button id="sim">Sim 💗</button>
-    <button id="nao">Não</button>
-  </div>
-</div>
+<button id="btnMenu" onclick="ir('t0')">☰ menu</button>
 
-<div class="card" id="final">
-  <div class="emoji">🐉💗</div>
-  <h1>Ebaaa!</h1>
-  <p>Obrigado por me perdoar, Pitaya. Te devo um açaí (ou uma pitaya, né kkkk).</p>
-</div>
+<!-- 0. Menuzinho -->
+<section class="tela ativa" id="t0">
+  <div class="carta">
+    <div class="emoji-topo">🐉</div>
+    <div class="menu-titulo">Cantinho da Pitayzinha</div>
+    <p class="menu-sub">feito com carinho (e zero golpe) 💗</p>
+    <button class="opcao" onclick="ir('t1')">
+      <span class="ico">💌</span>
+      <span><b>O pedido de desculpas e a cartinha</b><span class="desc">muito sincero... ou não kkkk</span></span>
+    </button>
+    <button class="opcao" onclick="abrirPotinho()">
+      <span class="ico">🫙</span>
+      <span><b>Um carinho por dia</b><span class="desc">uma mensagem nova todo dia, pra quando bater a tristeza</span></span>
+    </button>
+  </div>
+</section>
+
+<!-- 1. Envelope -->
+<section class="tela" id="t1">
+  <div class="envelope-wrap" onclick="ir('t2')">
+    <div class="envelope"><span class="selo">💗</span></div>
+    <p class="dica">Uma cartinha pra Pitayzinha 🐉
+      <small>toca pra abrir</small></p>
+  </div>
+</section>
+
+<!-- 2. O pedido de desculpas -->
+<section class="tela" id="t2">
+  <div class="carta">
+    <div class="emoji-topo">🥺👉👈</div>
+    <h1>Me desculpa, Pitayzinha A_AORIGINAL</h1>
+    <p>...por te chamar de <b>golpe</b>.</p>
+    <p>Eu sei que você não é.</p>
+    <p class="grande">OU NÃO <span class="riso">HAHAHAHA!</span></p>
+    <div style="text-align:center">
+      <span class="carimbo">🔍 investigação de golpe: arquivada (por enquanto)</span>
+    </div>
+    <div class="botoes">
+      <button class="btn-rosa" onclick="ir('t3')">tá, agora falando sério 💌</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3. A parte fofa -->
+<section class="tela" id="t3">
+  <div class="carta">
+    <div class="emoji-topo">🌱</div>
+    <h1>Agora sério, Pitayzinha</h1>
+    <p>Esses dias você me disse que tinha se perdido, que não sabia mais quem você era.</p>
+    <p>E eu fiquei pensando nisso. Então deixa eu te contar quem eu vejo quando olho pra você:</p>
+    <p>alguém com um coração enorme, uma risada que melhora o meu dia, um jeitinho único de ser que ninguém mais tem. Isso não sumiu. Tá aí, só um pouquinho escondido debaixo do cansaço.</p>
+    <p>Tudo bem se sentir perdida às vezes. Não precisa ter todas as respostas agora, nem se encontrar com pressa. A gente vai mudando, e tá tudo certo.</p>
+    <p>E enquanto você se reencontra, eu fico aqui do lado, te lembrando de quem você é sempre que você esquecer. 💗</p>
+    <p class="assinatura">com carinho (e zero golpe da minha parte)</p>
+    <div class="botoes">
+      <button class="btn-rosa" onclick="ir('t4')">continuar 🐉</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Me perdoa? -->
+<section class="tela" id="t4">
+  <div class="carta" style="text-align:center">
+    <div class="emoji-topo">🥹</div>
+    <h1>Então... me perdoa?</h1>
+    <p>Prometo que só te chamo de golpe de brincadeirinha.</p>
+    <div class="botoes">
+      <button class="btn-rosa" id="sim">Perdoo 💗</button>
+      <button class="btn-claro" id="nao">Não</button>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Final -->
+<section class="tela" id="t5">
+  <div class="carta" style="text-align:center">
+    <div class="emoji-topo">🐉💗✨</div>
+    <h1>Ebaaaa!</h1>
+    <p>Sabia que a Pitayzinha original tinha coração mole.</p>
+    <p class="grande">Golpe nenhum, só fofura mesmo 🌿</p>
+    <div class="ps">
+      <p>PS: e se você tivesse clicado em <b>Não</b>? 👀<br>Tenta aí:</p>
+      <div class="botoes">
+        <button class="btn-claro" id="nao2">Não</button>
+      </div>
+    </div>
+    <div class="botoes">
+      <button class="btn-rosa" onclick="abrirPotinho()">🫙 ver o carinho de hoje</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Potinho: uma mensagem por dia -->
+<section class="tela" id="t6">
+  <div class="carta">
+    <div class="emoji-topo">🫙🐉</div>
+    <h1>Um carinho por dia</h1>
+    <p style="text-align:center">Pra quando você estiver tristinha (ou não). Uma mensagem nova abre todo dia, por 30 dias.</p>
+    <div class="dia-label" id="diaLabel"></div>
+    <div class="msg-dia" id="msgDia"></div>
+    <div class="grade" id="grade"></div>
+    <div class="aviso" id="aviso"></div>
+    <div class="botoes">
+      <button class="link-leve" onclick="ir('t0')">voltar pro menu 🐉</button>
+    </div>
+  </div>
+</section>
 
 <script>
-  const nao = document.getElementById('nao');
-  const frases = ['Tem certeza?', 'Pensa bem...', 'Poxa 🥲', 'Última chance!', 'Não vale!'];
-  let i = 0;
-  function fugir() {
-    nao.textContent = frases[i++ % frases.length];
-    nao.style.position = 'fixed';
-    nao.style.left = Math.random() * (window.innerWidth - 160) + 'px';
-    nao.style.top = Math.random() * (window.innerHeight - 60) + 'px';
-    nao.style.zIndex = 2;
+  function ir(id) {
+    document.querySelectorAll('.tela').forEach(t => t.classList.remove('ativa'));
+    document.getElementById(id).classList.add('ativa');
+    document.getElementById('btnMenu').style.display = id === 't0' ? 'none' : 'block';
+    const n = document.getElementById('nao');
+    if (id === 't4' && n) { n.style.display = ''; }
+    else if (n && n.style.position === 'fixed') { n.style.display = 'none'; }
+    const n2 = document.getElementById('nao2');
+    if (n2 && id !== 't5' && n2.style.position === 'fixed') n2.style.display = 'none';
+    if (n2 && id === 't5') n2.style.display = '';
+    window.scrollTo(0, 0);
   }
-  nao.addEventListener('mouseenter', fugir);
-  nao.addEventListener('click', fugir);
-  nao.addEventListener('touchstart', e => { e.preventDefault(); fugir(); });
 
-  document.getElementById('sim').addEventListener('click', () => {
-    document.getElementById('pedido').style.display = 'none';
+  // botão "Não" que foge
+  const nao = document.getElementById('nao');
+  function fazerFugir(btn, frases) {
+    let i = 0;
+    function fugir(e) {
+      if (e) e.preventDefault();
+      btn.textContent = frases[i++ % frases.length];
+      btn.style.animation = 'none';
+      btn.style.position = 'fixed';
+      btn.style.zIndex = 4;
+      btn.style.left = Math.random() * (window.innerWidth - 200) + 10 + 'px';
+      btn.style.top = Math.random() * (window.innerHeight - 70) + 10 + 'px';
+    }
+    btn.addEventListener('mouseenter', fugir);
+    btn.addEventListener('click', fugir);
+    btn.addEventListener('touchstart', fugir, { passive: false });
+  }
+  fazerFugir(nao, ['tem certeza? 🥺', 'pensa direitinho', 'nem vem 😤', 'aperta o outro!', 'golpe é isso aqui 😂']);
+  fazerFugir(document.getElementById('nao2'), ['hihi 😝', 'nunca vai conseguir', 'esse botão é golpe 😂', 'desiste, Pitayzinha', 'o "não" não existe 💗']);
+
+  // "Perdoo" -> explosão de coraçõezinhos
+  document.getElementById('sim').addEventListener('click', (e) => {
+    const r = e.target.getBoundingClientRect();
+    for (let k = 0; k < 28; k++) {
+      const s = document.createElement('div');
+      s.className = 'explosao';
+      s.textContent = ['💗', '🐉', '🌿', '✨', '💕'][k % 5];
+      s.style.left = r.left + r.width / 2 + 'px';
+      s.style.top = r.top + 'px';
+      s.style.setProperty('--dx', (Math.random() - .5) * 500 + 'px');
+      s.style.setProperty('--dy', (Math.random() - .7) * 500 + 'px');
+      s.style.setProperty('--rot', (Math.random() - .5) * 360 + 'deg');
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 1500);
+    }
     nao.style.display = 'none';
-    document.getElementById('final').style.display = 'block';
+    setTimeout(() => ir('t5'), 700);
   });
 
-  for (let k = 0; k < 14; k++) {
-    const s = document.createElement('div');
-    s.className = 'pitaya';
-    s.textContent = ['🐉', '💗', '🌸'][k % 3];
-    s.style.left = Math.random() * 100 + 'vw';
-    s.style.animationDuration = 6 + Math.random() * 8 + 's';
-    s.style.animationDelay = -Math.random() * 10 + 's';
-    document.body.appendChild(s);
+  // coraçõezinhos subindo no fundo
+  const itens = ['💗', '🌿', '💕', '🐉', '✨'];
+  for (let k = 0; k < 16; k++) {
+    const f = document.createElement('div');
+    f.className = 'flutuante';
+    f.textContent = itens[k % itens.length];
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = 16 + Math.random() * 18 + 'px';
+    f.style.animationDuration = 9 + Math.random() * 9 + 's';
+    f.style.animationDelay = -Math.random() * 15 + 's';
+    document.body.appendChild(f);
   }
+
+  // ===== Potinho de 30 dias =====
+  // Dia 1 = data abaixo (ano, mês-1, dia). 7 de dezembro de 2026:
+  const INICIO = new Date(2026, 11, 7);
+  const MENSAGENS = [
+    "Oi, Pitayzinha. Se você tá lendo isso, talvez o dia tenha pesado. Respira fundo comigo: tá tudo bem não estar bem. Hoje você só precisa existir, e isso já é suficiente. 💗",
+    "Lembra que você me disse que tinha se perdido? Então, eu te achei várias vezes desde então. Na sua risada, no seu jeito de falar, nas suas manias. Você tá aí.",
+    "Hoje é dia de ser gentil com você mesma. Do mesmo jeitinho que você é com todo mundo.",
+    "Se ninguém te disse hoje: tenho orgulho de você. Pelas coisas grandes e pelas pequenininhas que ninguém vê.",
+    "Golpe? Só se for o golpe de deixar o dia de alguém melhor só por aparecer. Nisso você é especialista. 😌",
+    "Dias tristes não apagam quem você é. São só nuvens passando por cima de um céu que continua lindo. ☁️",
+    "Bebe uma água, come alguma coisa gostosa e, se der, me manda mensagem. Não precisa explicar nada.",
+    "Você não precisa se encontrar inteira de uma vez. Pode ir se achando aos pedacinhos. Eu ajudo a juntar.",
+    "Sabe aquilo que você acha que é defeito? Tem grande chance de ser uma das coisas que eu mais gosto em você.",
+    "Hoje eu só queria te lembrar: você é muito mais forte do que se sente agora. 🌱",
+    "Tá tudo bem chorar. Chorar não é fraqueza, é o coração arrumando a casa.",
+    "Se o mundo tiver barulhento demais hoje, pode se recolher um pouquinho. Eu fico aqui, sem pressa nenhuma.",
+    "Você já passou por todos os seus dias difíceis até agora. Esse aqui também vai passar.",
+    "A pitaya por fora parece toda estranha e cheia de pontas. Por dentro é docinha e cheia de pontinhos. Coincidência? Acho que não. 🐉",
+    "Metade do caminho! Pensa numa coisinha boa que aconteceu essa semana, pode ser bem pequena. Me conta depois?",
+    "Você não é um peso. Nunca foi. Gostar de você é a parte fácil.",
+    "Às vezes a gente se perde pra se encontrar de um jeito novo. E eu tô curioso pra conhecer cada versão sua.",
+    "Você merece o mesmo carinho que dá pros outros. Hoje, guarda um pouquinho dele pra você.",
+    "Lembrete oficial: você é a Pitayzinha A_AORIGINAL. Não tem cópia, não tem igual, não tem golpe. (ou tem? HAHAHA)",
+    "Não precisa ser produtiva hoje. Descansar também é fazer alguma coisa.",
+    "Se eu pudesse, te dava um abraço agora. Como não dá por aqui, finge que essa mensagem é um. 🤗",
+    "Você é luz até nos dias em que se sente apagada. Só quem tá perto vê, e eu tô perto. ✨",
+    "Os seus sentimentos são válidos. Todos eles, até os confusos.",
+    "Hoje faz uma coisa só por você: uma música, um banho demorado, um docinho. Você merece.",
+    "Você não tá sozinha. Nem hoje, nem amanhã, nem nos dias que parecerem compridos demais.",
+    "Eu gosto de quem você é. E de quem você era. E de quem você ainda vai ser.",
+    "Quando você duvidar de você, pega emprestado um pouquinho da minha certeza. Eu tenho de sobra.",
+    "Tem gente que é casa. Você é uma delas pra mim. 🏡",
+    "Quase lá. Olha quanta coisa você aguentou nesses dias. Isso é coragem, sabia?",
+    "Último dia do potinho, mas não do carinho. Esse não tem prazo de validade. Sempre que precisar, é só me chamar. 💗"
+  ];
+
+  function diaDeHoje() {
+    const h = new Date();
+    const hoje = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+    return Math.round((hoje - INICIO) / 86400000) + 1; // 1 = primeiro dia
+  }
+  function dataDoDia(n) {
+    const d = new Date(INICIO); d.setDate(d.getDate() + n - 1);
+    return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  }
+  function mostrarDia(n) {
+    document.getElementById('diaLabel').textContent = 'DIA ' + n + ' DE 30 · ' + dataDoDia(n);
+    document.getElementById('msgDia').textContent = MENSAGENS[n - 1];
+    document.querySelectorAll('.bolinha').forEach(b => b.classList.toggle('selecionada', +b.dataset.dia === n));
+    document.getElementById('aviso').textContent = '';
+  }
+  function abrirPotinho() {
+    const hoje = diaDeHoje();
+    const liberados = Math.min(hoje, 30);
+    const grade = document.getElementById('grade');
+    grade.innerHTML = '';
+    for (let n = 1; n <= 30; n++) {
+      const b = document.createElement('button');
+      b.className = 'bolinha';
+      b.dataset.dia = n;
+      if (n <= liberados) {
+        b.classList.add(n === hoje ? 'hoje' : 'aberta');
+        b.textContent = n;
+        b.onclick = () => mostrarDia(n);
+      } else {
+        b.classList.add('trancada');
+        b.textContent = '🔒';
+        b.onclick = () => {
+          b.classList.remove('balanca'); void b.offsetWidth; b.classList.add('balanca');
+          document.getElementById('aviso').textContent = 'calma, Pitayzinha 😌 esse só abre dia ' + dataDoDia(n);
+        };
+      }
+      grade.appendChild(b);
+    }
+    if (liberados >= 1) {
+      mostrarDia(liberados);
+    } else {
+      document.getElementById('diaLabel').textContent = 'COMEÇA DIA ' + dataDoDia(1);
+      document.getElementById('msgDia').textContent = 'Ainda não, curiosa! 😝 A primeira mensagem abre dia ' + dataDoDia(1) + '.';
+    }
+    ir('t6');
+  }
+
+  // link direto pro potinho: .../#potinho
+  if (location.hash === '#potinho') abrirPotinho();
 </script>
 </body>
 </html>
