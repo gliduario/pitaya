@@ -1234,12 +1234,22 @@
     'Uma coisa pequena que te deixa feliz'
   ];
 
-  // link secreto: .../#livro=CODIGO (o código fica salvo no aparelho depois da 1ª vez)
-  (function lerCodigo() {
-    const m = location.hash.match(/livro=([A-Za-z0-9]{24,64})/);
-    if (m) { store.set('pitaya-livro-codigo', m[1]); history.replaceState(null, '', location.pathname + location.search + '#livro'); }
-  })();
-  const CODIGO = store.get('pitaya-livro-codigo', null);
+  // Senha do livro: aqui fica só a "impressão digital" (hash) dela, nunca a senha em si.
+  const SENHA_VERIFICADOR = 'dac532e189f371f0e5236437eabd4f0d09cb37c289040b7a063a576a5f44941d';
+  async function sha256(txt) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+  // o código do livro no banco é derivado da senha (depois da 1ª vez fica salvo no aparelho)
+  let CODIGO = store.get('pitaya-livro-codigo', null);
+  if (CODIGO && !/^[a-f0-9]{64}$/.test(CODIGO)) { CODIGO = null; store.set('pitaya-livro-codigo', null); }
+  async function entrarComSenha(senha) {
+    const limpa = senha.trim().toLowerCase().replace(/\s+/g, '');
+    if (await sha256('pitaya-verifica:' + limpa) !== SENHA_VERIFICADOR) return false;
+    CODIGO = await sha256('pitaya-livro:' + limpa);
+    store.set('pitaya-livro-codigo', CODIGO);
+    return true;
+  }
   const livroConfigurado = SUPABASE_URL.startsWith('https://') && SUPABASE_KEY !== 'COLOCAR';
 
   let paginas = [], carregou = false, erroLivro = null, temaIdx = null;
@@ -1285,7 +1295,7 @@
 
   function atualizarStatusLivro() {
     const s5 = $('#status5'); if (!s5) return;
-    if (!CODIGO) { s5.className = 'selo-status'; s5.textContent = '🔐 abre só pelo link secreto'; return; }
+    if (!CODIGO) { s5.className = 'selo-status'; s5.textContent = '🔐 precisa da senha'; return; }
     if (!livroConfigurado) { s5.className = 'selo-status'; s5.textContent = '🛠️ em construção'; return; }
     const n = novas().length;
     if (n) { s5.className = 'selo-status'; s5.innerHTML = `<span class="ponto"></span>${n} página${n > 1 ? 's' : ''} nova${n > 1 ? 's' : ''}!`; }
@@ -1296,7 +1306,28 @@
 
   function renderLivro() {
     const c = $('#livroCorpo');
-    if (!CODIGO) { c.innerHTML = `<div class="papel centro"><div class="emoji-topo">🔐</div><h1 class="mao">Livro secreto</h1><p style="margin-top:10px">Esse livro só abre pelo link secreto. Pede pro Gab (ou pra Pitaya) te mandar 😌</p></div>`; return; }
+    if (!CODIGO) {
+      c.innerHTML = `<div class="papel centro"><div class="emoji-topo">🔐</div><h1 class="mao">Livro secreto</h1>
+        <p style="margin-top:10px">Só entra quem sabe a senha 😌</p>
+        <div class="escrever" style="box-shadow:none;padding:0;margin:18px 0 0">
+          <input id="senhaLivro" type="password" autocomplete="off" placeholder="senha do livro" style="text-align:center">
+        </div>
+        <div class="acoes"><button class="btn btn-pri" id="btnSenha">abrir o livro 📖</button></div>
+        <p class="dica-perdao" id="senhaErro"></p></div>`;
+      const tentar = async () => {
+        const ok = await entrarComSenha($('#senhaLivro').value);
+        if (!ok) {
+          $('#senhaErro').textContent = 'senha errada... isso é tentativa de golpe? 🚨';
+          $('#senhaLivro').animate([{ transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'none' }], { duration: 250, iterations: 2 });
+          return;
+        }
+        toast('livro destrancado 🔓💗');
+        conectarLivro(); renderLivro(); atualizarStatusLivro();
+      };
+      $('#btnSenha').onclick = tentar;
+      $('#senhaLivro').onkeydown = e => { if (e.key === 'Enter') tentar(); };
+      return;
+    }
     if (!livroConfigurado) { c.innerHTML = `<div class="papel centro"><div class="emoji-topo">🛠️</div><h1 class="mao">Quase pronto</h1><p style="margin-top:10px">O livro ainda está sendo montado. Volta daqui a pouquinho!</p></div>`; return; }
     if (!eu()) {
       c.innerHTML = `<div class="papel centro"><h1 class="mao">Quem tá escrevendo?</h1><p style="margin-top:8px">Escolhe uma vez e o livro lembra de você nesse aparelho.</p>
