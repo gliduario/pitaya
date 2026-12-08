@@ -678,6 +678,12 @@
   .resumo-grid div { background: rgba(255,255,255,.08); border-radius: 18px; padding: 14px 10px; }
   .resumo-grid b { display: block; font-size: 30px; font-weight: 800; }
   .resumo-grid span { font-size: 12px; font-weight: 700; color: #C9BDF5; }
+
+  .recap-aviso { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; margin-bottom: 14px; padding: 14px 16px; border-radius: 22px; color: #fff;
+    background: linear-gradient(135deg, #FF5FA2, #7A1F5C 60%, #2B1F6B); box-shadow: 0 12px 28px rgba(122, 31, 92, .35); animation: pulsoSuave 2.4s ease-in-out infinite; font-size: 14px; line-height: 1.35; }
+  .recap-aviso > span:first-child { font-size: 34px; }
+  .recap-aviso b { font-size: 16px; }
+  @keyframes pulsoSuave { 50% { transform: scale(1.02); box-shadow: 0 16px 36px rgba(255, 95, 162, .45); } }
 </style>
 </head>
 <body>
@@ -2086,6 +2092,7 @@
     const n = new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('pt-BR', { month: 'long', timeZone: 'UTC' });
     return comAno && y !== Number(mesAtual().slice(0, 4)) ? n + ' ' + y : n;
   }
+  function mesAnterior() { const [y, m] = mesAtual().split('-').map(Number); return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`; }
   // a cápsula abre no último dia do mês, 20h de Brasília (= 23h UTC)
   function aberturaDe(mes) { const [y, m] = mes.split('-').map(Number); return new Date(Date.UTC(y, m, 1, 3, 0) - 4 * 3600e3); }
   const dataCurta = d => new Date(d).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
@@ -2094,7 +2101,7 @@
   const podeAbrir = mes => Date.now() >= aberturaDe(mes).getTime();
   const podeSozinho = mes => Date.now() >= aberturaDe(mes).getTime() + 3 * 86400e3;
   const memoriasDoMes = mes => ceu.memorias.filter(m => m.mes === mes);
-  const visivel = m => m.autor === eu() || m.aberta;
+  const visivel = () => true;
   function contagem(mes) {
     let ms = aberturaDe(mes) - Date.now();
     if (ms <= 0) return 'já pode abrir!';
@@ -2132,7 +2139,10 @@
     try {
       const sb = await getSb();
       const ch = sb.channel('ceu-' + CODIGO, { config: { broadcast: { self: false } } });
-      ch.on('broadcast', { event: 'nova' }, () => carregarCeu())
+      ch.on('broadcast', { event: 'nova' }, ({ payload }) => {
+          carregarCeu();
+          if (payload && payload.autor && payload.autor !== eu()) toast(`🌌 ${NOMES[payload.autor].split(' ')[0]} guardou uma memória nova`);
+        })
         .on('broadcast', { event: 'segurando' }, ({ payload }) => {
           if (!payload || payload.autor === eu()) return;
           ceu.seg.outro = !!payload.on; ceu.seg.outroVisto = Date.now(); atualizarSegurar();
@@ -2194,7 +2204,17 @@
     }).join('');
   }
 
-  function capsulaHTML(mes, lista, aberta) {
+  function capsulaHTML(mes, lista) {
+    const nome = nomeMes(mes), atual = mes === mesAtual();
+    if (!lista.length) return `<div class="capsula-caixa">📸</div><div class="capsula-titulo">${nome} ainda tá em branco</div>
+      <div class="capsula-info">${atual ? 'toca em "✨ guardar memória" e a primeira estrela aparece aqui' : 'nenhuma memória nesse mês 🥲'}</div>`;
+    const fotos = lista.filter(m => m.tem_foto).length;
+    return `<div class="capsula-caixa">${atual ? '🌙' : '🎬'}</div>
+      <div class="capsula-titulo">${atual ? `o céu de ${nome} tá crescendo` : `${nome} virou constelação ✨`}</div>
+      <div class="capsula-info">${lista.length} memória${lista.length > 1 ? 's' : ''} · ${fotos} foto${fotos !== 1 ? 's' : ''}${atual ? ` · fecha dia ${dataCurta(aberturaDe(mes))}` : ''}</div>
+      <button class="btn-claro2" id="reverAbertura">▶️ assistir ${nome}</button>`;
+  }
+  function capsulaHTMLAntiga(mes, lista, aberta) {
     const nome = nomeMes(mes);
     if (aberta) return `<div class="capsula-caixa">✨</div><div class="capsula-titulo">a cápsula de ${nome} foi aberta</div>
       <div class="capsula-info">${lista.length} memória${lista.length > 1 ? 's viraram' : ' virou'} constelação. toca nas estrelas pra rever 💫</div>
@@ -2215,31 +2235,33 @@
     const mes = ceu.mesSel, lista = memoriasDoMes(mes), aberta = capsulaAberta(mes);
     const meses = [...new Set([mesAtual(), ...ceu.memorias.map(m => m.mes), ...ceu.capsulas.map(c => c.mes)])].sort();
     const minhas = lista.filter(m => m.autor === eu()).length, outras = lista.length - minhas;
+    const anterior = mesAnterior(), recapPendente = mes === mesAtual() && memoriasDoMes(anterior).length && !store.get('pitaya-recap-' + anterior, false);
     alvo.innerHTML = `
+      ${recapPendente ? `<button class="recap-aviso" id="recapAviso"><span>🎬</span><span><b>${nomeMes(anterior).replace(/^./, c => c.toUpperCase())} acabou!</b><br>assistir o resumo do mês de vocês</span></button>` : ''}
       <div class="ceu">
         <div class="ceu-topo">
           <div><div class="ceu-mes">${nomeMes(mes, true)}</div>
-          <div class="ceu-sub">${lista.length ? `${lista.length} estrela${lista.length > 1 ? 's' : ''} no céu${aberta ? ' · constelação ✨' : ''}` : 'nenhuma estrela ainda'}</div></div>
+          <div class="ceu-sub">${lista.length ? `${lista.length} estrela${lista.length > 1 ? 's' : ''} no céu` : 'nenhuma estrela ainda'}</div></div>
           <div class="lua">🌙</div>
         </div>
-        ${meses.length > 1 ? `<div class="meses">${meses.map(m => `<button data-mes="${m}" class="${m === mes ? 'on' : ''}">${nomeMes(m, true)}${capsulaAberta(m) ? ' ✨' : ''}</button>`).join('')}</div>` : ''}
-        <div class="ceu-campo" id="ceuCampo">${campoHTML(lista, aberta, false)}</div>
+        ${meses.length > 1 ? `<div class="meses">${meses.map(m => `<button data-mes="${m}" class="${m === mes ? 'on' : ''}">${nomeMes(m, true)}</button>`).join('')}</div>` : ''}
+        <div class="ceu-campo" id="ceuCampo">${campoHTML(lista, true, false)}</div>
         <div class="legenda-ceu">
           <span><i style="background:#FFE0EE;box-shadow:0 0 6px #FF8CBE"></i>suas (${minhas})</span>
           <span><i style="background:#FFF6D8;box-shadow:0 0 6px #FFE08A"></i>${esc(nomeOutro())} (${outras})</span>
         </div>
-        <div class="capsula" id="capsula">${capsulaHTML(mes, lista, aberta)}</div>
+        <div class="capsula" id="capsula">${capsulaHTML(mes, lista)}</div>
       </div>`;
     alvo.querySelectorAll('[data-mes]').forEach(b => b.onclick = () => { ceu.mesSel = b.dataset.mes; renderCeu(); });
     alvo.querySelectorAll('.estrela').forEach(b => b.onclick = () => tocarEstrela(b.dataset.id));
     const rv = $('#reverAbertura'); if (rv) rv.onclick = () => iniciarRevelacao(mes);
+    const ra = $('#recapAviso'); if (ra) ra.onclick = () => { store.set('pitaya-recap-' + anterior, true); iniciarRevelacao(anterior); setTimeout(renderCeu, 400); };
     const so = $('#abrirSozinho'); if (so) so.onclick = () => abrirCapsula(mes);
     configurarSegurar(mes);
   }
 
   function tocarEstrela(id) {
     const m = ceu.memorias.find(x => x.id === id); if (!m) return;
-    if (!visivel(m)) { toast(`essa estrela é ${outroDe(eu()) === 'pitaya' ? 'da Pitaya' : 'do Gab'} e abre dia ${dataCurta(aberturaDe(m.mes))} às 20h ✨`); return; }
     const lista = memoriasDoMes(m.mes).filter(visivel);
     abrirVisor(lista, lista.indexOf(m));
   }
@@ -2285,7 +2307,8 @@
   setInterval(() => { if ($('#segurar')) atualizarSegurar(); }, 100);
   setInterval(() => {
     const el = $('#capsulaConta');
-    if (el && ceu.mesSel) { if (podeAbrir(ceu.mesSel)) renderCeu(); else el.textContent = contagem(ceu.mesSel); }
+    if (ceuAtivo() && ceu.aba === 'ceu' && ceu.mesSel && ceu.ultimoMes && ceu.ultimoMes !== mesAtual()) { ceu.mesSel = mesAtual(); renderCeu(); }
+    ceu.ultimoMes = mesAtual();
     atualizarStatusCeu();
   }, 30000);
 
@@ -2345,7 +2368,7 @@
     $('#revelaPontos').innerHTML = r.slides.map((_, k) => `<i class="${k <= r.i ? 'on' : ''}"></i>`).join('');
     if (sl.tipo === 'intro') {
       corpo.innerHTML = `<div class="ceu-campo">${campoHTML(lista, true, true)}</div>
-        <div class="revela-titulo">${nomeMes(r.mes)} virou constelação ✨</div>
+        <div class="revela-titulo">${nomeMes(r.mes)} em estrelas ✨</div>
         <div class="revela-txt">${lista.length} memória${lista.length > 1 ? 's guardadas' : ' guardada'} por vocês dois.<br>bora ver uma por uma?</div>`;
       corpo.querySelectorAll('.estrela').forEach(b => b.disabled = true);
       baixo.innerHTML = `<button id="revProx">ver as memórias 💫</button>`;
@@ -2365,7 +2388,7 @@
           <div><b>${lista.length}</b><span>estrelas</span></div><div><b>${fotos}</b><span>fotos</span></div>
           <div><b>${frases}</b><span>frases</span></div><div><b style="font-size:20px;line-height:1.5">${quem}</b><span>mandou mais</span></div>
         </div>
-        <div class="revela-txt" style="margin-top:16px">primeira estrela: ${dataCurta(lista[0].criado_em)} · última: ${dataCurta(lista[lista.length - 1].criado_em)}<br>que venha o próximo mês ✨</div>`;
+        <div class="revela-txt" style="margin-top:16px">primeira estrela: ${dataCurta(lista[0].criado_em)} · última: ${dataCurta(lista[lista.length - 1].criado_em)}<br>${r.mes === mesAtual() ? 'e o mês ainda nem acabou 😏' : 'que venha o próximo mês ✨'}</div>`;
       baixo.innerHTML = `<button class="sec" id="revGaleria">🖼️ ver na galeria</button><button id="revFim">fechar 💗</button>`;
     }
     const prox = $('#revProx'), ant = $('#revAnt'), gal = $('#revGaleria'), fim = $('#revFim');
@@ -2390,7 +2413,7 @@
     if (!lista.length) html += `<div class="gal-vazio"><span class="mao">nada por aqui ainda 📷</span>toca em "✨ guardar memória" pra começar</div>`;
     Object.keys(porMes).sort().reverse().forEach(mes => {
       const ms = porMes[mes], aberta = capsulaAberta(mes);
-      html += `<div class="gal-mes">${nomeMes(mes, true)}<small>${aberta ? 'cápsula aberta ✨' : `🔒 abre ${dataCurta(aberturaDe(mes))} às 20h`}</small></div><div class="gal-grade">`;
+      html += `<div class="gal-mes">${nomeMes(mes, true)}<small>${ms.length} memória${ms.length > 1 ? 's' : ''}</small></div><div class="gal-grade">`;
       ms.forEach(m => {
         if (!visivel(m)) html += `<div class="gal-item tranca"><div><b>🔒</b>surpresa<br>abre ${dataCurta(aberturaDe(m.mes))}</div></div>`;
         else if (m.thumb) html += `<button class="gal-item" data-id="${m.id}" aria-label="ver foto"><img src="${m.thumb}" alt="" loading="lazy"><span class="autor-pt">${m.autor === 'pitaya' ? '🐉' : '🌿'}</span></button>`;
@@ -2496,7 +2519,7 @@
     ceu.foto = null;
     $('#escolherFoto').innerHTML = FOTO_VAZIA;
     $('#fraseMemoria').value = ''; $('#contaFrase').textContent = '0/300';
-    $('#avisoSurpresa').innerHTML = `🤫 fica escondida pra ${esc(nomeOutro())} até <b>${dataCurta(aberturaDe(mesAtual()))} às 20h</b>.<br>você pode ver as suas na galeria quando quiser.`;
+    $('#avisoSurpresa').innerHTML = `✨ aparece na hora pra ${esc(nomeOutro())} e vira uma estrela no céu de <b>${nomeMes(mesAtual())}</b>.`;
     $('#folhaFundo').classList.add('on');
     abrirOverlay('#folha', 'folha');
   }
@@ -2527,7 +2550,7 @@
       ceu.novaId = data.id; ceu.mesSel = data.mes; ceu.aba = 'ceu';
       fecharOverlay();
       await carregarCeu();
-      if (ceu.canal) ceu.canal.send({ type: 'broadcast', event: 'nova', payload: {} });
+      if (ceu.canal) ceu.canal.send({ type: 'broadcast', event: 'nova', payload: { autor: eu() } });
       toast('virou estrela no céu ✨');
       setTimeout(() => { ceu.novaId = null; }, 2500);
     } catch (e) { toast('não deu pra guardar 😵 tenta de novo'); }
@@ -2539,8 +2562,9 @@
     const s7 = $('#status7'); if (!s7) return;
     if (!CODIGO) { s7.textContent = '🔐 mesma senha do livro'; return; }
     const mes = mesAtual(), n = memoriasDoMes(mes).length;
-    if (podeAbrir(mes) && !capsulaAberta(mes) && n) s7.textContent = '🎁 a cápsula pode ser aberta!';
-    else if (n) s7.textContent = `${n} estrela${n > 1 ? 's' : ''} em ${nomeMes(mes)} · abre ${dataCurta(aberturaDe(mes))}`;
+    const ant = mesAnterior();
+    if (memoriasDoMes(ant).length && !store.get('pitaya-recap-' + ant, false)) s7.textContent = `🎬 resumo de ${nomeMes(ant)} pronto!`;
+    else if (n) s7.textContent = `${n} estrela${n > 1 ? 's' : ''} no céu de ${nomeMes(mes)}`;
     else s7.textContent = `guarda a 1ª memória de ${nomeMes(mes)} ✨`;
   }
 
