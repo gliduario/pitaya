@@ -872,7 +872,15 @@
 
   /* ================= NAVEGAÇÃO ================= */
   const FLUXO_CARTA = ['envelope', 'c1', 'c2', 'c3', 'c4'];
-  function go(id) {
+  // Cada tela entra no histórico do navegador, pra o botão "voltar" do celular voltar uma tela
+  let telaAtual = null;
+  function go(id, opts = {}) {
+    if (!opts.doHistorico && id !== telaAtual) {
+      const url = location.pathname + location.search + (id === 'home' ? '' : '#' + id);
+      if (opts.substituir || telaAtual === null) history.replaceState({ tela: id }, '', url);
+      else history.pushState({ tela: id }, '', url);
+    }
+    telaAtual = id;
     document.querySelectorAll('.tela').forEach(t => t.classList.toggle('ativa', t.id === id));
     const home = id === 'home';
     $('#topbar').hidden = home;
@@ -1848,7 +1856,17 @@
   if (CODIGO && eu() && livroConfigurado) conectarSala();
 
   /* ================= INÍCIO ================= */
-  go(location.hash === '#potinho' ? 'potinho' : location.hash.startsWith('#livro') ? 'livro' : 'home');
+  window.addEventListener('popstate', e => {
+    const id = (e.state && e.state.tela) || 'home';
+    go(document.getElementById(id) ? id : 'home', { doHistorico: true });
+  });
+  (function iniciar() {
+    const h = location.hash.replace('#', '');
+    const diretas = ['potinho', 'jogo', 'linha', 'livro', 'picante'];
+    // abrir direto numa parte: o menu fica "atrás" dela, então voltar leva pro menu
+    if (diretas.includes(h)) { go('home', { substituir: true }); go(h); }
+    else go('home', { substituir: true });
+  })();
 </script>
 </body>
 </html>
